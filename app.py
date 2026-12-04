@@ -8,7 +8,12 @@ from pathlib import Path
 import streamlit as st
 from dotenv import load_dotenv
 
-from core.agent import run_agent
+from core.agent import (
+    DEFAULT_GEMINI_MODEL,
+    DEFAULT_OPENAI_MODEL,
+    get_configured_keys,
+    run_agent,
+)
 from core.database import (
     add_calendar_item,
     add_memory_note,
@@ -81,8 +86,9 @@ def call_agent(prompt: str, history: list[dict[str, str]] | None = None, use_web
         profile=get_profile(),
         memories=list_memory_notes(limit=30),
         history=history or [],
-        model=st.session_state.get("model_name", os.getenv("OPENAI_MODEL", "gpt-5.4")),
+        model=st.session_state.get("model_name"),
         use_web_search=use_web,
+        provider=st.session_state.get("provider_choice", "auto"),
     )
 
 
@@ -383,15 +389,45 @@ with st.sidebar:
     )
     st.divider()
     st.markdown("**Agent settings**")
-    model_name = st.text_input("OpenAI model", value=os.getenv("OPENAI_MODEL", "gpt-5.4"), help="Use a model available to your OpenAI API account.")
-    st.session_state.model_name = model_name.strip() or "gpt-5.4"
+    provider_label = st.selectbox("AI provider", ["Auto", "Gemini", "OpenAI"])
+    provider_choice = provider_label.lower()
+    gemini_key, openai_key = get_configured_keys()
+    active_provider = provider_choice
+    if active_provider == "auto":
+        active_provider = "gemini" if gemini_key else ("openai" if openai_key else "gemini")
+
+    default_model = (
+        os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL)
+        if active_provider == "gemini"
+        else os.getenv("OPENAI_MODEL", DEFAULT_OPENAI_MODEL)
+    )
+    if st.session_state.get("last_active_provider") != active_provider:
+        st.session_state.model_input = default_model
+        st.session_state.last_active_provider = active_provider
+
+    model_name = st.text_input(
+        "Model",
+        key="model_input",
+        help="Examples: gemini-3.5-flash, gemini-flash-latest, gpt-5.4",
+    )
+    st.session_state.provider_choice = provider_choice
+    st.session_state.model_name = model_name.strip() or default_model
     web_default = st.checkbox("Enable web research in Chat", value=False)
     st.session_state.web_research_default = web_default
-    if os.getenv("OPENAI_API_KEY", "").strip():
-        st.success("API key detected", icon="🔐")
+    if provider_choice == "gemini" and gemini_key:
+        st.success("Gemini API key detected", icon="🔐")
+    elif provider_choice == "openai" and openai_key:
+        st.success("OpenAI API key detected", icon="🔐")
+    elif provider_choice == "auto" and (gemini_key or openai_key):
+        if gemini_key and openai_key:
+            st.success("Gemini & OpenAI keys detected", icon="🔐")
+        elif gemini_key:
+            st.success("Gemini API key detected", icon="🔐")
+        else:
+            st.success("OpenAI API key detected", icon="🔐")
     else:
         st.warning("API key not set", icon="🔑")
-        st.caption("Add OPENAI_API_KEY to your .env file, then restart the app.")
+        st.caption("Add GEMINI_API_KEY or OPENAI_API_KEY to your .env file, then restart the app.")
     st.divider()
     st.caption("Local-first storage · Human approval before saving · No auto-publishing")
 
