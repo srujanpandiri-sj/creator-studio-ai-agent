@@ -14,6 +14,11 @@ from core.agent import (
     get_configured_keys,
     run_agent,
 )
+from core.motion import (
+    load_static_data_uri,
+    render_apple_keynote_stage,
+    render_overview_motion_banner,
+)
 from core.auth import (
     authenticate_user,
     create_session,
@@ -92,6 +97,7 @@ st.markdown(
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
     color: #1D1D1F;
     -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
   }
   .stApp {
     background-color: #FFFFFF;
@@ -105,7 +111,7 @@ st.markdown(
   [data-testid="stHeaderActionElements"] { display: none; }
   .block-container {
     padding-top: 3.6rem;
-    padding-bottom: 4rem;
+    padding-bottom: 4.5rem;
     max-width: 1080px;
   }
   h1, h2, h3, h4, h5 {
@@ -114,14 +120,63 @@ st.markdown(
     letter-spacing: -0.025em;
     font-weight: 600 !important;
   }
+  @keyframes appleReveal {
+    from { opacity: 0; transform: translateY(18px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes appleScrollReveal {
+    from { opacity: 0.15; transform: translateY(38px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes appleFloatSlow {
+    0%, 100% { transform: translate3d(0, 0px, 0); }
+    50% { transform: translate3d(0, -12px, 0); }
+  }
+  @keyframes appleSpecular {
+    0% { transform: translateX(-120%) skewX(-18deg); }
+    100% { transform: translateX(240%) skewX(-18deg); }
+  }
+  @keyframes appleOrbSpin {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.06); }
+    100% { transform: rotate(360deg) scale(1); }
+  }
+  @keyframes appleEqBar {
+    0%, 100% { transform: scaleY(0.35); opacity: 0.6; }
+    50% { transform: scaleY(1); opacity: 1; }
+  }
   /* Apple Pro dark showcase banner */
   .apple-hero {
+    position: relative;
+    overflow: hidden;
     padding: 2.1rem 2.2rem;
     border-radius: 26px;
-    background: linear-gradient(180deg, #000000 0%, #161617 100%);
+    background: linear-gradient(135deg, #000000 0%, #141416 65%, #1C2333 100%);
     color: #F5F5F7;
     margin-bottom: 1.5rem;
     border: 1px solid rgba(0, 0, 0, 0.12);
+    animation: appleReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .apple-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.07), transparent);
+    pointer-events: none;
+    animation: appleSpecular 7s ease-in-out infinite;
+  }
+  .apple-hero-orb {
+    position: absolute;
+    right: -40px;
+    top: -55px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, rgba(41, 151, 255, 0.35), rgba(94, 92, 230, 0.12) 55%, transparent 72%);
+    filter: blur(8px);
+    pointer-events: none;
+    animation: appleOrbSpin 14s linear infinite;
   }
   .apple-kicker {
     color: #2997FF;
@@ -147,10 +202,13 @@ st.markdown(
   }
   /* Apple Auth Bento */
   .apple-auth-hero {
+    position: relative;
+    overflow: hidden;
     padding: 2.3rem 2.1rem;
     border-radius: 28px;
     background: linear-gradient(180deg, #000000 0%, #1D1D1F 100%);
     color: #F5F5F7;
+    animation: appleReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   .apple-auth-hero h1 {
     color: #F5F5F7 !important;
@@ -171,6 +229,11 @@ st.markdown(
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.08);
     margin-bottom: .65rem;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+  }
+  .apple-spec-row:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.10);
   }
   .apple-spec-title {
     color: #F5F5F7;
@@ -183,6 +246,82 @@ st.markdown(
     margin-top: .18rem;
     line-height: 1.4;
   }
+  /* Apple Scroll-Triggered Editorial Sections */
+  .apple-scroll-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 2rem;
+    padding: 2.4rem 2.2rem;
+    border-radius: 28px;
+    margin-top: 1.25rem;
+    overflow: hidden;
+    animation: appleReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @supports (animation-timeline: view()) {
+    .apple-scroll-section {
+      animation: appleScrollReveal linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 30%;
+    }
+  }
+  .apple-section-light {
+    background: #F5F5F7;
+    color: #1D1D1F;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+  }
+  .apple-section-light .apple-kicker { color: #0071E3; }
+  .apple-section-dark {
+    background: linear-gradient(160deg, #000000 0%, #161618 100%);
+    color: #F5F5F7;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+  }
+  .apple-section-dark h2 {
+    color: #F5F5F7 !important;
+  }
+  .apple-section-title {
+    font-size: 1.95rem;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+    margin: .45rem 0 .65rem 0;
+  }
+  .apple-section-sub {
+    font-size: .98rem;
+    line-height: 1.55;
+    color: #6E6E73;
+    margin: 0;
+  }
+  .apple-section-dark .apple-section-sub {
+    color: #A1A1A6;
+  }
+  .apple-float-img {
+    width: 100%;
+    max-height: 290px;
+    object-fit: contain;
+    border-radius: 18px;
+    animation: appleFloatSlow 5.8s ease-in-out infinite;
+    will-change: transform;
+  }
+  .apple-eq {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 20px;
+    margin-top: 1rem;
+  }
+  .apple-eq span {
+    width: 4px;
+    height: 18px;
+    border-radius: 99px;
+    background: #2997FF;
+    transform-origin: bottom;
+    animation: appleEqBar 1.1s ease-in-out infinite;
+  }
+  .apple-eq span:nth-child(2) { animation-delay: .15s; }
+  .apple-eq span:nth-child(3) { animation-delay: .3s; }
+  .apple-eq span:nth-child(4) { animation-delay: .45s; }
+  .apple-eq span:nth-child(5) { animation-delay: .6s; }
   /* Apple Light Bento Metric Cards */
   div[data-testid="stMetric"] {
     background: #F5F5F7;
@@ -190,6 +329,12 @@ st.markdown(
     padding: 1.15rem 1.2rem;
     border-radius: 20px;
     font-variant-numeric: tabular-nums;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    animation: appleReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  div[data-testid="stMetric"]:hover {
+    transform: translateY(-4px) scale(1.012);
+    box-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.14);
   }
   div[data-testid="stMetricLabel"] {
     color: #6E6E73 !important;
@@ -207,11 +352,17 @@ st.markdown(
     border: 1px solid rgba(0, 0, 0, 0.06);
     border-radius: 22px;
     padding: 1.35rem;
+    animation: appleReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   div[data-testid="stVerticalBlockBorderWrapper"] {
     border-radius: 20px !important;
     border-color: rgba(0, 0, 0, 0.08) !important;
     background: #F5F5F7;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  }
+  div[data-testid="stVerticalBlockBorderWrapper"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -18px rgba(0, 0, 0, 0.12);
   }
   section[data-testid="stSidebar"] {
     background: #F5F5F7;
@@ -224,15 +375,21 @@ st.markdown(
     font-weight: 500 !important;
     font-size: .9rem !important;
     padding: .45rem 1.15rem !important;
-    transition: background-color .15s ease, transform .12s ease;
+    transition: background-color .18s ease, transform .18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .18s ease;
+  }
+  .stButton button:active, .stDownloadButton button:active {
+    transform: scale(0.97) !important;
   }
   .stButton button[kind="primary"] {
     background-color: #0071E3 !important;
     color: #FFFFFF !important;
     border: none !important;
+    box-shadow: 0 6px 18px -6px rgba(0, 113, 227, 0.55);
   }
   .stButton button[kind="primary"]:hover {
     background-color: #0077ED !important;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px -6px rgba(0, 113, 227, 0.65);
   }
   .stButton button[kind="secondary"], .stDownloadButton button {
     background-color: #F5F5F7 !important;
@@ -241,6 +398,7 @@ st.markdown(
   }
   .stButton button[kind="secondary"]:hover, .stDownloadButton button:hover {
     background-color: #E8E8ED !important;
+    transform: translateY(-1px);
   }
   /* Inputs */
   .stTextInput input, .stTextArea textarea, .stSelectbox div[data-baseweb="select"] > div {
@@ -248,6 +406,7 @@ st.markdown(
     border-color: #D2D2D7 !important;
     border-radius: 12px !important;
     color: #1D1D1F !important;
+    transition: border-color .16s ease, box-shadow .16s ease;
   }
   .stTextInput input:focus, .stTextArea textarea:focus {
     border-color: #0071E3 !important;
@@ -300,6 +459,8 @@ st.markdown(
     .apple-hero h1 { font-size: 1.7rem; }
     .apple-auth-hero { padding: 1.5rem 1.35rem; border-radius: 22px; margin-bottom: 1rem; }
     .apple-auth-hero h1 { font-size: 1.78rem; }
+    .apple-scroll-section { grid-template-columns: 1fr; padding: 1.5rem 1.25rem; gap: 1rem; text-align: center; }
+    .apple-section-title { font-size: 1.5rem; }
     div[data-testid="stMetric"] { padding: .85rem .9rem; border-radius: 16px; }
   }
 </style>""",
@@ -434,6 +595,36 @@ def render_auth_gate() -> None:
             unsafe_allow_html=True,
         )
 
+    st.markdown("<div style='height:1.1rem'></div>", unsafe_allow_html=True)
+    render_apple_keynote_stage()
+
+    mobile_uri = load_static_data_uri("studio-mobile.webp")
+    mic_uri = load_static_data_uri("studio-mic.webp")
+    st.markdown(
+        f"""<div class="apple-scroll-section apple-section-light">
+  <div>
+    <div class="apple-kicker">Cross-Device Continuity</div>
+    <h2 class="apple-section-title">Designed for your phone. Built for your desk.</h2>
+    <p class="apple-section-sub">Install Creator Studio directly onto your iPhone or Android home screen as a progressive web app, or open the native desktop window on macOS and Windows — every script, draft, and scheduled slot stays synced to your account.</p>
+  </div>
+  <div>
+    <img class="apple-float-img" style="mix-blend-mode:multiply;" src="{mobile_uri}" alt="Mobile Creator Studio" />
+  </div>
+</div>
+<div class="apple-scroll-section apple-section-dark">
+  <div>
+    <img class="apple-float-img" style="mix-blend-mode:screen;" src="{mic_uri}" alt="Studio Voice Engine" />
+  </div>
+  <div>
+    <div class="apple-kicker">Brand Voice Engine</div>
+    <h2 class="apple-section-title">Every hook sounds like you wrote it.</h2>
+    <p class="apple-section-sub">Teach the agent your tone, bilingual phrasing, content pillars, and performance wins once. Every future Reel beat, YouTube outline, and caption builds on your real creative memory.</p>
+    <div class="apple-eq"><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
+</div>""",
+        unsafe_allow_html=True,
+    )
+
 
 current_user = _resolve_active_user()
 if current_user is None:
@@ -458,7 +649,7 @@ def call_agent(prompt: str, history: list[dict[str, str]] | None = None, use_web
 
 def show_header(kicker: str, title: str, description: str) -> None:
     st.markdown(
-        f'<div class="apple-hero"><div class="apple-kicker">{kicker}</div><h1>{title}</h1><p>{description}</p></div>',
+        f'<div class="apple-hero"><div class="apple-hero-orb"></div><div class="apple-kicker">{kicker}</div><h1>{title}</h1><p>{description}</p></div>',
         unsafe_allow_html=True,
     )
 
@@ -470,11 +661,6 @@ def _go_to(page_name: str) -> None:
 def render_overview() -> None:
     profile = get_profile(user_id=USER_ID)
     display_name = profile.get("creator_name") or f"@{current_user['username']}"
-    show_header(
-        f"@{current_user['username']}",
-        f"{display_name}.",
-        "Everything you need to ideate, script, schedule, and learn from what resonates — in one calm workspace.",
-    )
     drafts = list_drafts(limit=500, user_id=USER_ID)
     upcoming = [
         item
@@ -482,6 +668,13 @@ def render_overview() -> None:
         if item["status"] != "Published"
     ]
     metrics = performance_summary(user_id=USER_ID)
+    render_overview_motion_banner(
+        display_name=display_name,
+        username=current_user["username"],
+        drafts_count=len(drafts),
+        scheduled_count=len(upcoming),
+        model_name=st.session_state.get("model_name", DEFAULT_GEMINI_MODEL),
+    )
 
     a, b, c, d = st.columns(4)
     a.metric("Drafts", len(drafts))
