@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Creator Studio</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/static/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#F5F5F7" />
+  <link rel="stylesheet" href="/web/styles.css" />
+</head>
+<body>
+  <!-- Global Apple Sticky Nav -->
+  <header class="apple-nav" id="appleNav">
+    <div class="nav-inner">
+      <button class="nav-brand" id="navBrandBtn" type="button" aria-label="Creator Studio Home">
+        <svg class="brand-glyph" viewBox="0 0 18 22" fill="currentColor" aria-hidden="true">
+          <path d="M9 1.5c1.1 0 2.1.5 2.7 1.3-.8.6-1.3 1.5-1.2 2.5.9.1 1.9-.4 2.4-1.2.6.9.9 2 .7 3.1-.1 1-.6 1.9-1.3 2.6-.7.7-1.6 1.2-2.6 1.2-1 0-1.9-.4-2.6-1.1-.7-.7-1.2-1.6-1.3-2.6-.2-1.2.1-2.4.8-3.4.6-.9 1.5-1.6 2.4-2.4zm0 11.2c3.9 0 7.2 2.7 7.8 6.5.1.7-.4 1.3-1.1 1.3H2.3c-.7 0-1.2-.6-1.1-1.3.6-3.8 3.9-6.5 7.8-6.5z"/>
+        </svg>
+        <span>Creator Studio</span>
+      </button>
+
+      <nav class="nav-links" id="navLinksLanding" aria-label="Landing Navigation">
+        <a href="#heroSection">Overview</a>
+        <a href="#storySection">Intelligence</a>
+        <a href="#bentoSection">Ecosystem</a>
+        <a href="#closingSection">Get Started</a>
+      </nav>
+
+      <nav class="nav-links hidden" id="navLinksWorkspace" aria-label="Workspace Navigation">
+        <button type="button" class="ws-nav-btn active" data-page="overview">Overview</button>
+        <button type="button" class="ws-nav-btn" data-page="studio">Studio</button>
+        <button type="button" class="ws-nav-btn" data-page="chat">Chat</button>
+        <button type="button" class="ws-nav-btn" data-page="library">Library</button>
+        <button type="button" class="ws-nav-btn" data-page="calendar">Calendar</button>
+        <button type="button" class="ws-nav-btn" data-page="performance">Performance</button>
+        <button type="button" class="ws-nav-btn" data-page="profile">Profile</button>
+      </nav>
+
+      <div class="nav-actions" id="navActionsLoggedOut">
+        <button type="button" class="link-btn" id="openSigninBtn">Sign in</button>
+        <button type="button" class="pill-btn primary sm" id="openSignupBtn">Get Started</button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
+      </div>
+
+      <div class="nav-actions hidden" id="navActionsLoggedIn">
+        <span class="nav-user-pill" id="navUsernamePill">@creator</span>
+        <button type="button" class="pill-btn secondary sm" id="signOutBtn">Sign out</button>
+        <button type="button" class="mobile-menu-btn" id="mobileWsMenuBtn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer hidden" id="mobileDrawer"></div>
+  </header>
+
+  <!-- LANDING WEBSITE (LOGGED OUT) -->
+  <main id="landingView">
+    <!-- 1. Full-Bleed Pitch Black Product Hero -->
+    <section class="hero-band" id="heroSection">
+      <canvas id="heroAurora"></canvas>
+      <div class="hero-content">
+        <p class="eyebrow blue">Creator Studio</p>
+        <h1 class="display-xl">Think. Script.<br/>Publish.</h1>
+        <p class="hero-lead">Your personal AI content engine. Designed for creators who care about craft, consistency, and real audience signal.</p>
+        <div class="hero-ctas">
+          <button type="button" class="pill-btn primary lg" id="heroGetStartedBtn">Create Creator ID</button>
+          <button type="button" class="apple-arrow-link" id="heroSigninBtn">Sign in <span aria-hidden="true">›</span></button>
+        </div>
+      </div>
+
+      <div class="hero-stage" id="heroStage">
+        <div class="hero-hardware-wrap" id="heroHardwareWrap">
+          <img src="/static/studio-hero.webp" alt="Creator Studio Display and Cinema Lens" class="hero-hardware-img" />
+          <div class="hero-floating-chip chip-left">
+            <span class="dot green"></span> Gemini 3.5 &amp; OpenAI Ready
+          </div>
+          <div class="hero-floating-chip chip-right">
+            0:00 Hook · Story Arc · SEO
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Sticky Scroll-Scrubbed Chapter Section -->
+    <section class="story-band" id="storySection">
+      <div class="container">
+        <div class="section-header center" data-reveal>
+          <p class="eyebrow">Apple-Grade Workflow</p>
+          <h2 class="display-lg">Intelligence that sounds like you.</h2>
+          <p class="section-sub">Scroll through how Creator Studio turns rough ideas into publish-ready drops.</p>
+        </div>
+
+        <div class="story-grid">
+          <div class="story-steps">
+            <article class="story-step active" data-step="0">
+              <span class="step-num">01</span>
+              <h3>Brand Voice Memory</h3>
+              <p>Define your audience, content pillars, bilingual code-switching, and rules once. Every script stays unmistakably yours — zero generic AI clichés.</p>
+            </article>
+            <article class="story-step" data-step="1">
+              <span class="step-num">02</span>
+              <h3>Timestamped Reel &amp; YouTube Beats</h3>
+              <p>Generate opening hooks, spoken lines, visual B-roll cues, on-screen text, and searchable SEO captions formatted for immediate filming.</p>
+            </article>
+            <article class="story-step" data-step="2">
+              <span class="step-num">03</span>
+              <h3>From Draft to Performance Signal</h3>
+              <p>Save drafts to your library, schedule them on your calendar, and log views, saves, and follower gains so your AI partner adapts to what works.</p>
+            </article>
+          </div>
+
+          <div class="story-sticky-col">
+            <div class="sticky-showcase" id="stickyShowcase">
+              <!-- Panel 0 -->
+              <div class="showcase-panel active" data-panel="0">
+                <div class="panel-dark-card">
+                  <img src="/static/studio-mic.webp" alt="Studio Microphone" class="panel-mic-img" />
+                  <div class="eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                  <div class="panel-caption">
+                    <span class="eyebrow blue">Natural Cadence</span>
+                    <h4>Telugu-English &amp; English</h4>
+                    <p>Conversational, story-led phrasing calibrated to your Creator DNA.</p>
+                  </div>
+                </div>
+              </div>
+              <!-- Panel 1 -->
+              <div class="showcase-panel" data-panel="1">
+                <div class="panel-script-card">
+                  <div class="script-pill">Instagram Reel · 35s</div>
+                  <div class="script-beat">
+                    <span class="beat-time">0:00 – 0:03</span>
+                    <strong>Opening Hook</strong>
+                    <p>“Stop waiting for motivation at 5 AM. Fix the 10 minutes before you sleep.”</p>
+                  </div>
+                  <div class="script-beat">
+                    <span class="beat-time">0:04 – 0:18</span>
+                    <strong>Visual B-Roll + Story</strong>
+                    <p>Desk lamp shot, candid voiceover sharing the real turning point.</p>
+                  </div>
+                  <div class="script-beat">
+                    <span class="beat-time">0:19 – 0:35</span>
+                    <strong>Takeaway + CTA</strong>
+                    <p>One actionable rule + saveable caption &amp; 4 SEO keywords.</p>
+                  </div>
+                </div>
+              </div>
+              <!-- Panel 2 -->
+              <div class="showcase-panel" data-panel="2">
+                <div class="panel-metrics-card">
+                  <span class="eyebrow">Real Growth Signal</span>
+                  <h4>Creator Momentum</h4>
+                  <div class="mini-bars">
+                    <div class="m-bar"><label>Views</label><div class="track"><div class="fill" style="width:88%"></div></div><span>142K</span></div>
+                    <div class="m-bar"><label>Saves</label><div class="track"><div class="fill" style="width:74%"></div></div><span>6.4K</span></div>
+                    <div class="m-bar"><label>Follows</label><div class="track"><div class="fill" style="width:65%"></div></div><span>+2.1K</span></div>
+                  </div>
+                  <p class="panel-foot">Your Chat Agent reads your logged analytics before suggesting your next week.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Apple Bento Grid -->
+    <section class="bento-band" id="bentoSection">
+      <div class="container">
+        <div class="section-header center" data-reveal>
+          <p class="eyebrow">Ecosystem</p>
+          <h2 class="display-lg">Web. Desktop. Mobile.</h2>
+          <p class="section-sub">One private account across every screen you create on.</p>
+        </div>
+
+        <div class="bento-grid">
+          <div class="bento-card wide light" data-reveal>
+            <div class="bento-copy">
+              <p class="eyebrow">Everywhere Access</p>
+              <h3>Install on your phone or launch on Desktop.</h3>
+              <p>Add to your iPhone or Android home screen as a progressive web app, or open the native desktop window with <code>python desktop_app.py</code>.</p>
+            </div>
+            <div class="bento-media">
+              <img src="/static/studio-mobile.webp" alt="Creator Studio Mobile" class="bento-phone-img" />
+            </div>
+          </div>
+
+          <div class="bento-card dark" data-reveal>
+            <p class="eyebrow blue">Private Identity</p>
+            <h3>Your Creator ID.</h3>
+            <p>Sign up with a unique username, email or phone number, and password — just like Instagram, Snapchat, or Facebook.</p>
+            <div class="id-badges">
+              <span>@username</span>
+              <span>+phone</span>
+              <span>email</span>
+            </div>
+          </div>
+
+          <div class="bento-card light" data-reveal>
+            <p class="eyebrow">Dual Engine</p>
+            <h3>Gemini &amp; OpenAI.</h3>
+            <p>Switch seamlessly between Google Gemini 3.5 Flash and OpenAI models with local tool-calling for your library and calendar.</p>
+          </div>
+
+          <div class="bento-card wide dark-subtle" data-reveal>
+            <div class="bento-copy">
+              <p class="eyebrow blue">Human-in-the-Loop</p>
+              <h3>You approve every save and schedule.</h3>
+              <p>Zero auto-posting. Your drafts, calendar, and metrics remain cleanly isolated in your personal workspace.</p>
+            </div>
+            <div class="bento-cta-wrap">
+              <button type="button" class="pill-btn primary lg" id="bentoStartBtn">Start Creating</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Closing Band -->
+    <section class="closing-band" id="closingSection">
+      <div class="container center" data-reveal>
+        <h2 class="display-lg white">Built for your next drop.</h2>
+        <p class="hero-lead">Create your private account in seconds and step inside the studio.</p>
+        <div class="hero-ctas">
+          <button type="button" class="pill-btn primary lg" id="closingSignupBtn">Create Account</button>
+          <button type="button" class="apple-arrow-link" id="closingSigninBtn">Already have an account? Sign in <span aria-hidden="true">›</span></button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="apple-footer">
+      <div class="container footer-inner">
+        <span>Creator Studio · Personal AI Content Workspace</span>
+        <span>Web · Native Desktop · Mobile PWA</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- AUTHENTICATED WORKSPACE (LOGGED IN) -->
+  <main id="workspaceView" class="hidden">
+    <div class="ws-container">
+      <!-- OVERVIEW -->
+      <section class="ws-page active" id="page-overview">
+        <div class="ws-pro-banner">
+          <canvas id="wsAurora"></canvas>
+          <div class="ws-banner-left">
+            <div class="eyebrow blue"><span class="dot green"></span> <span id="ovUserBadge">@creator</span> · Live Studio</div>
+            <h1 id="ovBrandHeading">Creator Studio.</h1>
+            <p>Ideate, script, schedule, and review performance signal in one calm workspace.</p>
+            <div class="ws-banner-pills">
+              <span class="glass-pill" id="ovModelPill">gemini-3.5-flash</span>
+              <span class="glass-pill" id="ovKeyPill">AI Ready</span>
+            </div>
+          </div>
+          <div class="ws-banner-right">
+            <img src="/static/studio-hero.webp" alt="Studio Hardware" />
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-tile"><span class="kpi-label">Drafts</span><strong class="kpi-val" id="kpiDrafts">0</strong></div>
+          <div class="kpi-tile"><span class="kpi-label">Scheduled</span><strong class="kpi-val" id="kpiScheduled">0</strong></div>
+          <div class="kpi-tile"><span class="kpi-label">Total views</span><strong class="kpi-val" id="kpiViews">0</strong></div>
+          <div class="kpi-tile"><span class="kpi-label">Followers +</span><strong class="kpi-val" id="kpiFollowers">0</strong></div>
+        </div>
+
+        <div class="quick-bar">
+          <button type="button" class="pill-btn primary" data-goto="studio">New Script</button>
+          <button type="button" class="pill-btn secondary" data-goto="chat">Open Chat</button>
+          <button type="button" class="pill-btn secondary" data-goto="calendar">Schedule Post</button>
+          <button type="button" class="pill-btn secondary" data-goto="performance">Log Stats</button>
+        </div>
+
+        <div class="two-col">
+          <div class="apple-panel">
+            <h3>Workflow</h3>
+            <div class="mini-card"><strong>01 · Capture the idea</strong><p>Start in Studio with one honest sentence and shape it in your brand voice.</p></div>
+            <div class="mini-card"><strong>02 · Commit to a date</strong><p>Schedule scripts on your Publishing Calendar so consistency stays effortless.</p></div>
+            <div class="mini-card"><strong>03 · Review the signal</strong><p>Log views, saves, and shares so your AI partner learns what resonates.</p></div>
+          </div>
+          <div class="apple-panel">
+            <h3>Up next</h3>
+            <div id="ovUpcomingList" class="stack-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTENT STUDIO -->
+      <section class="ws-page" id="page-studio">
+        <div class="ws-page-head">
+          <p class="eyebrow">Content Studio</p>
+          <h2>From first thought to final script.</h2>
+          <p class="sub">Choose a preset or customize your brief below.</p>
+        </div>
+
+        <div class="preset-row">
+          <button type="button" class="pill-btn secondary sm preset-btn" data-preset="reel">Reel Script</button>
+          <button type="button" class="pill-btn secondary sm preset-btn" data-preset="youtube">YouTube Plan</button>
+          <button type="button" class="pill-btn secondary sm preset-btn" data-preset="captions">SEO Captions</button>
+          <button type="button" class="pill-btn secondary sm preset-btn" data-preset="weekly">Weekly Plan</button>
+        </div>
+
+        <form id="studioForm" class="apple-form">
+          <div class="form-grid-3">
+            <label>Deliverable
+              <select id="stTask">
+                <option>Generate content ideas</option>
+                <option selected>Write an Instagram Reel script</option>
+                <option>Write a YouTube video plan/script</option>
+                <option>Write a caption + SEO keywords</option>
+                <option>Repurpose existing content</option>
+                <option>Build a weekly content plan</option>
+                <option>Review and improve my idea</option>
+              </select>
+            </label>
+            <label>Platform
+              <select id="stPlatform">
+                <option>Instagram</option>
+                <option>YouTube</option>
+                <option>TikTok</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>Format
+              <select id="stType">
+                <option>Reel</option>
+                <option>Short</option>
+                <option>Long-form video</option>
+                <option>Carousel</option>
+                <option>Story</option>
+                <option>Caption</option>
+                <option>Script</option>
+                <option>Other</option>
+              </select>
+            </label>
+          </div>
+
+          <label>Topic or rough idea
+            <textarea id="stTopic" rows="3" placeholder="Example: Moving to London for my master's taught me discipline matters more than motivation."></textarea>
+          </label>
+
+          <div class="form-grid-3">
+            <label>Language
+              <select id="stLanguage">
+                <option>Use my saved brand language</option>
+                <option>Telugu-English mix</option>
+                <option>Telugu</option>
+                <option>English</option>
+                <option>Other / specify in brief</option>
+              </select>
+            </label>
+            <label>Length
+              <select id="stDuration">
+                <option>15–30 seconds</option>
+                <option selected>30–45 seconds</option>
+                <option>45–60 seconds</option>
+                <option>60–90 seconds</option>
+                <option>5–8 minutes</option>
+                <option>8–12 minutes</option>
+                <option>Flexible</option>
+              </select>
+            </label>
+            <label>Style
+              <select id="stTone">
+                <option>Use my saved voice</option>
+                <option selected>Storytelling</option>
+                <option>Funny and relatable</option>
+                <option>Cinematic and emotional</option>
+                <option>Educational</option>
+                <option>Direct and punchy</option>
+              </select>
+            </label>
+          </div>
+
+          <label>Notes or constraints (optional)
+            <input type="text" id="stExtra" placeholder="Include a reflection at the end, keep pacing tight." />
+          </label>
+
+          <div class="form-footer">
+            <label class="checkbox-label"><input type="checkbox" id="stWeb" /> Include web research</label>
+            <button type="submit" class="pill-btn primary" id="stGenerateBtn">Generate Draft</button>
+          </div>
+        </form>
+
+        <div id="studioResultWrap" class="apple-panel hidden" style="margin-top:1.25rem;">
+          <div class="result-head">
+            <div>
+              <h3>Generated Draft</h3>
+              <span class="muted" id="stWordMeta"></span>
+            </div>
+            <div class="result-actions">
+              <button type="button" class="pill-btn secondary sm" id="stCopyBtn">Copy</button>
+              <button type="button" class="pill-btn secondary sm" id="stExportBtn">Export .md</button>
+              <button type="button" class="pill-btn secondary sm" id="stScheduleBtn">Schedule Tomorrow</button>
+              <button type="button" class="pill-btn primary sm" id="stSaveBtn">Save Draft</button>
+            </div>
+          </div>
+          <input type="text" id="stSaveTitle" class="title-edit" placeholder="Draft title" />
+          <div id="stOutputBody" class="markdown-body"></div>
+        </div>
+      </section>
+
+      <!-- CHAT AGENT -->
+      <section class="ws-page" id="page-chat">
+        <div class="ws-page-head row-between">
+          <div>
+            <p class="eyebrow">Chat Agent</p>
+            <h2>Strategy in real time.</h2>
+          </div>
+          <button type="button" class="pill-btn secondary sm" id="chatClearBtn">Clear Chat</button>
+        </div>
+
+        <div id="chatStarters" class="preset-row">
+          <button type="button" class="pill-btn secondary sm chat-starter" data-prompt="Give me 3 strong Instagram Reel hook ideas tailored to my creator profile.">3 Reel Hooks</button>
+          <button type="button" class="pill-btn secondary sm chat-starter" data-prompt="Check my content calendar and suggest a realistic 5-post plan for this week.">Weekly Plan</button>
+          <button type="button" class="pill-btn secondary sm chat-starter" data-prompt="Check my performance summary and tell me what content angles to double down on.">Audit Metrics</button>
+        </div>
+
+        <div id="chatMessages" class="chat-stream"></div>
+
+        <form id="chatForm" class="chat-composer">
+          <label class="checkbox-label compact"><input type="checkbox" id="chatWeb" /> Web</label>
+          <input type="text" id="chatInput" placeholder="Ask Creator Studio…" autocomplete="off" />
+          <button type="submit" class="pill-btn primary sm" id="chatSendBtn">Send</button>
+        </form>
+      </section>
+
+      <!-- CONTENT LIBRARY -->
+      <section class="ws-page" id="page-library">
+        <div class="ws-page-head">
+          <p class="eyebrow">Content Library</p>
+          <h2>Every draft, organized.</h2>
+        </div>
+
+        <div class="toolbar-row">
+          <input type="search" id="libSearch" placeholder="Search drafts by title, keyword, or topic…" />
+          <div class="seg-group" id="libPlatformPills">
+            <button type="button" class="seg-pill active" data-plat="All">All</button>
+            <button type="button" class="seg-pill" data-plat="Instagram">Instagram</button>
+            <button type="button" class="seg-pill" data-plat="YouTube">YouTube</button>
+            <button type="button" class="seg-pill" data-plat="TikTok">TikTok</button>
+            <button type="button" class="seg-pill" data-plat="Other">Other</button>
+          </div>
+        </div>
+
+        <div id="libraryList" class="stack-list"></div>
+      </section>
+
+      <!-- PUBLISHING CALENDAR -->
+      <section class="ws-page" id="page-calendar">
+        <div class="ws-page-head">
+          <p class="eyebrow">Publishing Calendar</p>
+          <h2>Consistency, scheduled.</h2>
+        </div>
+
+        <form id="calForm" class="apple-form">
+          <div class="form-grid-4">
+            <label>Title <input type="text" id="calTitle" placeholder="The habit that changed my mornings" required /></label>
+            <label>Platform
+              <select id="calPlatform"><option>Instagram</option><option>YouTube</option><option>TikTok</option><option>Other</option></select>
+            </label>
+            <label>Format
+              <select id="calType"><option>Reel</option><option>Short</option><option>Long-form video</option><option>Carousel</option><option>Story</option><option>Other</option></select>
+            </label>
+            <label>Date <input type="date" id="calDate" required /></label>
+          </div>
+          <div class="form-footer">
+            <input type="text" id="calNotes" placeholder="Notes (optional)" style="flex:1;" />
+            <button type="submit" class="pill-btn primary sm">Add to Calendar</button>
+          </div>
+        </form>
+
+        <div class="kpi-grid" style="margin-top:1.1rem;">
+          <div class="kpi-tile"><span class="kpi-label">Planned</span><strong class="kpi-val" id="calCountPlanned">0</strong></div>
+          <div class="kpi-tile"><span class="kpi-label">In progress</span><strong class="kpi-val" id="calCountProgress">0</strong></div>
+          <div class="kpi-tile"><span class="kpi-label">Ready</span><strong class="kpi-val" id="calCountReady">0</strong></div>
+          <div class="kpi-tile"><span class="kpi-label">Published</span><strong class="kpi-val" id="calCountPublished">0</strong></div>
+        </div>
+
+        <div id="calendarList" class="stack-list" style="margin-top:1rem;"></div>
+      </section>
+
+      <!-- PERFORMANCE -->
+      <section class="ws-page" id="page-performance">
+        <div class="ws-page-head">
+          <p class="eyebrow">Performance</p>
+          <h2>Signal over noise.</h2>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-tile"><span class="kpi-label">Posts</span><strong class="kpi-val" id="perfPosts">0</strong></div>
+          <div class="kpi-tile"><span class="kpi-label">Total views</span><strong class="kpi-val" id="perfViews">0</strong></div>
+          <div class="kpi-tile"><span class="kpi-label">Engagement</span><strong class="kpi-val" id="perfEng">0%</strong></div>
+          <div class="kpi-tile"><span class="kpi-label">Followers +</span><strong class="kpi-val" id="perfFollowers">0</strong></div>
+        </div>
+
+        <div class="apple-panel" style="margin-top:1rem;" id="perfChartPanel">
+          <h3>Views by platform</h3>
+          <div id="perfBars" class="mini-bars"></div>
+        </div>
+
+        <form id="perfForm" class="apple-form" style="margin-top:1rem;">
+          <h3>Log post results</h3>
+          <div class="form-grid-3">
+            <label>Post title <input type="text" id="pfTitle" required /></label>
+            <label>Platform <select id="pfPlatform"><option>Instagram</option><option>YouTube</option><option>TikTok</option><option>Other</option></select></label>
+            <label>Published date <input type="date" id="pfDate" required /></label>
+          </div>
+          <div class="form-grid-3">
+            <label>Views <input type="number" id="pfViews" min="0" value="0" /></label>
+            <label>Likes <input type="number" id="pfLikes" min="0" value="0" /></label>
+            <label>Comments <input type="number" id="pfComments" min="0" value="0" /></label>
+          </div>
+          <div class="form-grid-3">
+            <label>Shares <input type="number" id="pfShares" min="0" value="0" /></label>
+            <label>Saves <input type="number" id="pfSaves" min="0" value="0" /></label>
+            <label>Followers gained <input type="number" id="pfFollowers" min="0" value="0" /></label>
+          </div>
+          <div class="form-footer">
+            <input type="text" id="pfNotes" placeholder="Observations (optional)" style="flex:1;" />
+            <button type="submit" class="pill-btn primary sm">Save Metrics</button>
+          </div>
+        </form>
+
+        <div id="perfTableWrap" class="apple-panel" style="margin-top:1rem;"></div>
+      </section>
+
+      <!-- PROFILE & SETTINGS -->
+      <section class="ws-page" id="page-profile">
+        <div class="ws-page-head">
+          <p class="eyebrow">Creator Profile</p>
+          <h2>Brand DNA, AI &amp; Account.</h2>
+        </div>
+
+        <div class="seg-group" id="profileTabPills" style="margin-bottom:1.1rem;">
+          <button type="button" class="seg-pill active" data-ptab="dna">Creator DNA</button>
+          <button type="button" class="seg-pill" data-ptab="memory">Long-term Memory</button>
+          <button type="button" class="seg-pill" data-ptab="ai">AI Engine</button>
+          <button type="button" class="seg-pill" data-ptab="security">Account &amp; Security</button>
+        </div>
+
+        <div class="ptab-pane active" id="ptab-dna">
+          <form id="profileForm" class="apple-form">
+            <div class="form-grid-2">
+              <label>Creator or brand name <input type="text" id="prName" /></label>
+              <label>Target audience <input type="text" id="prAudience" /></label>
+            </div>
+            <div class="form-grid-2">
+              <label>Language style <input type="text" id="prLanguage" /></label>
+              <label>Posting goal <input type="text" id="prGoal" /></label>
+            </div>
+            <label>Platforms (comma-separated) <input type="text" id="prPlatforms" placeholder="Instagram, YouTube" /></label>
+            <label>Content pillars (one per line) <textarea id="prPillars" rows="3"></textarea></label>
+            <label>Brand voice <textarea id="prVoice" rows="2"></textarea></label>
+            <label>Core audience challenge <input type="text" id="prProblem" /></label>
+            <label>Avoid <textarea id="prAvoid" rows="2"></textarea></label>
+            <label>Additional brand notes <textarea id="prNotes" rows="2"></textarea></label>
+            <div class="form-footer"><button type="submit" class="pill-btn primary sm">Save Profile</button></div>
+          </form>
+        </div>
+
+        <div class="ptab-pane" id="ptab-memory">
+          <form id="memoryForm" class="apple-form">
+            <div class="form-grid-2">
+              <label>Category
+                <select id="memCategory">
+                  <option>Creator preference</option>
+                  <option>Audience insight</option>
+                  <option>Brand rule</option>
+                  <option>Workflow</option>
+                  <option>Content lesson</option>
+                </select>
+              </label>
+              <label>Memory note <input type="text" id="memNote" placeholder="Audience responds best to candid stories" /></label>
+            </div>
+            <div class="form-footer"><button type="submit" class="pill-btn primary sm">Save Memory</button></div>
+          </form>
+          <div id="memoryList" class="stack-list" style="margin-top:1rem;"></div>
+        </div>
+
+        <div class="ptab-pane" id="ptab-ai">
+          <div class="apple-form">
+            <h3>Model &amp; Provider</h3>
+            <p class="muted" id="aiStatusText"></p>
+            <div class="form-grid-2" style="margin-top:.75rem;">
+              <label>Provider
+                <select id="aiProviderSelect">
+                  <option value="auto">Auto</option>
+                  <option value="gemini">Gemini</option>
+                  <option value="openai">OpenAI</option>
+                </select>
+              </label>
+              <label>Model <input type="text" id="aiModelInput" placeholder="gemini-3.5-flash" /></label>
+            </div>
+            <div class="form-footer"><button type="button" class="pill-btn primary sm" id="aiSavePrefsBtn">Apply Engine Settings</button></div>
+          </div>
+        </div>
+
+        <div class="ptab-pane" id="ptab-security">
+          <form id="securityForm" class="apple-form">
+            <div class="form-grid-2">
+              <label>Email <input type="email" id="secEmail" /></label>
+              <label>Phone number <input type="text" id="secPhone" /></label>
+            </div>
+            <div class="form-grid-2">
+              <label>Current password (required) <input type="password" id="secCurrentPw" required /></label>
+              <label>New password (optional) <input type="password" id="secNewPw" /></label>
+            </div>
+            <div class="form-footer"><button type="submit" class="pill-btn primary sm">Update Account</button></div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- APPLE ID AUTH MODAL -->
+  <div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="apple-auth-modal">
+      <button type="button" class="modal-close" id="closeAuthModal" aria-label="Close">✕</button>
+      <div class="auth-modal-head">
+        <p class="eyebrow">Creator ID</p>
+        <h2 id="authModalTitle">Sign in to Creator Studio</h2>
+      </div>
+      <div class="seg-group full" style="margin-bottom:1rem;">
+        <button type="button" class="seg-pill active" id="tabLoginBtn">Sign in</button>
+        <button type="button" class="seg-pill" id="tabSignupBtn">Create Account</button>
+      </div>
+
+      <form id="loginForm" class="auth-form">
+        <label>Username, phone number, or email
+          <input type="text" id="loginIdentifier" placeholder="srujan.creates, +447700900123, or name@example.com" required />
+        </label>
+        <label>Password
+          <input type="password" id="loginPassword" placeholder="Enter your password" required />
+        </label>
+        <div class="auth-error hidden" id="loginError"></div>
+        <button type="submit" class="pill-btn primary lg full" id="loginSubmitBtn">Continue</button>
+      </form>
+
+      <form id="signupForm" class="auth-form hidden">
+        <label>Full name (optional)
+          <input type="text" id="regName" placeholder="Srujan Pandiri" />
+        </label>
+        <label>Username
+          <input type="text" id="regUsername" placeholder="srujan.creates" required />
+        </label>
+        <div class="form-grid-2">
+          <label>Email <input type="email" id="regEmail" placeholder="name@example.com" /></label>
+          <label>Phone number <input type="text" id="regPhone" placeholder="+447700900123" /></label>
+        </div>
+        <p class="muted tiny">Provide an email address, a phone number, or both.</p>
+        <div class="form-grid-2">
+          <label>Password <input type="password" id="regPassword" placeholder="8+ chars, letter & number" required /></label>
+          <label>Confirm <input type="password" id="regConfirm" placeholder="Repeat password" required /></label>
+        </div>
+        <div class="auth-error hidden" id="signupError"></div>
+        <button type="submit" class="pill-btn primary lg full" id="signupSubmitBtn">Create Creator ID</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="/web/app.js"></script>
+</body>
+</html>

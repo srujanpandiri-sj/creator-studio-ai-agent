@@ -9,7 +9,7 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 if [[ ! -f .env ]]; then
   cp .env.example .env
-  echo "Created .env. Add your OPENAI_API_KEY, then run this script again."
+  echo "Created .env. Add your GEMINI_API_KEY or OPENAI_API_KEY, then run this script again."
   exit 0
 fi
-streamlit run app.py
+uvicorn server:app --host 127.0.0.1 --port 8000

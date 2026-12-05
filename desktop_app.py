@@ -1,4 +1,4 @@
-"""Native Desktop launcher for Creator Studio Agent (macOS, Windows, Linux)."""
+"""Native Desktop launcher for Creator Studio (macOS, Windows, Linux)."""
 from __future__ import annotations
 
 import argparse
@@ -23,19 +23,19 @@ def _find_free_port() -> int:
 
 def _wait_for_server(url: str, timeout: float = 20.0) -> bool:
     deadline = time.monotonic() + timeout
-    health_url = f"{url}/_stcore/health"
+    health_url = f"{url}/api/health"
     while time.monotonic() < deadline:
         try:
             with urllib.request.urlopen(health_url, timeout=1.5) as resp:
                 if resp.status == 200:
                     return True
         except (urllib.error.URLError, TimeoutError, OSError):
-            time.sleep(0.25)
+            time.sleep(0.2)
     return False
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Launch Creator Studio Agent as a desktop application.")
+    parser = argparse.ArgumentParser(description="Launch Creator Studio as a desktop application.")
     parser.add_argument("--browser", action="store_true", help="Open in default browser instead of native window.")
     parser.add_argument("--mobile-preview", action="store_true", help="Open native window sized like a phone.")
     args = parser.parse_args()
@@ -45,24 +45,20 @@ def main() -> int:
     cmd = [
         sys.executable,
         "-m",
-        "streamlit",
-        "run",
-        str(BASE_DIR / "app.py"),
-        "--server.port",
-        str(port),
-        "--server.address",
+        "uvicorn",
+        "server:app",
+        "--host",
         "127.0.0.1",
-        "--server.headless",
-        "true",
-        "--browser.gatherUsageStats",
-        "false",
+        "--port",
+        str(port),
+        "--log-level",
+        "warning",
     ]
-    env = {**os.environ, "STREAMLIT_SERVER_HEADLESS": "true"}
-    proc = subprocess.Popen(cmd, cwd=str(BASE_DIR), env=env)
+    proc = subprocess.Popen(cmd, cwd=str(BASE_DIR), env=os.environ.copy())
 
     try:
         if not _wait_for_server(url):
-            print("Timed out waiting for Creator Studio Agent server to start.", file=sys.stderr)
+            print("Timed out waiting for Creator Studio server to start.", file=sys.stderr)
             return 1
 
         if not args.browser:
@@ -71,7 +67,7 @@ def main() -> int:
 
                 width, height = (412, 892) if args.mobile_preview else (1280, 860)
                 webview.create_window(
-                    "Creator Studio Agent",
+                    "Creator Studio",
                     url,
                     width=width,
                     height=height,
@@ -84,7 +80,7 @@ def main() -> int:
                 print("pywebview not installed; opening in browser. Install requirements-desktop.txt for a native window.")
 
         webbrowser.open(url)
-        print(f"Creator Studio Agent running at {url}. Press Ctrl+C to stop.")
+        print(f"Creator Studio running at {url}. Press Ctrl+C to stop.")
         proc.wait()
         return proc.returncode or 0
     except KeyboardInterrupt:
