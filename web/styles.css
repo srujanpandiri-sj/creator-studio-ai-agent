@@ -278,7 +278,7 @@ body {
   position: relative;
   z-index: 2;
   max-width: 780px;
-  animation: fadeUp 0.9s var(--ease-apple) both;
+  animation: fadeUp 0.45s var(--ease-apple) both;
 }
 
 .hero-lead {
