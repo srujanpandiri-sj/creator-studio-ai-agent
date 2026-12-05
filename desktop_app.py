@@ -76,7 +76,7 @@ def main() -> int:
                     width=width,
                     height=height,
                     min_size=(380, 640),
-                    background_color="#0B0F19",
+                    background_color="#FFFFFF",
                 )
                 webview.start()
                 return 0

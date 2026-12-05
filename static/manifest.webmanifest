@@ -4,8 +4,8 @@
   "description": "Personal AI content workspace for ideas, scripts, calendar, and analytics.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#141827",
-  "theme_color": "#141827",
+  "background_color": "#FFFFFF",
+  "theme_color": "#F5F5F7",
   "icons": [
     {
       "src": "/app/static/icon-192.png",

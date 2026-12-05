@@ -66,17 +66,17 @@ SHORT_LABELS = {
 SHORT_TO_FULL = {short: full for full, short in SHORT_LABELS.items()}
 
 STATUS_STYLES = {
-    "Planned": ("#93C5FD", "rgba(59, 130, 246, 0.16)"),
-    "In progress": ("#FCD34D", "rgba(245, 158, 11, 0.16)"),
-    "Ready": ("#6EE7B7", "rgba(16, 185, 129, 0.16)"),
-    "Published": ("#C4B5FD", "rgba(139, 92, 246, 0.18)"),
-    "Skipped": ("#94A3B8", "rgba(148, 163, 184, 0.16)"),
-    "Draft": ("#93C5FD", "rgba(59, 130, 246, 0.16)"),
+    "Planned": ("#0071E3", "rgba(0, 113, 227, 0.10)"),
+    "In progress": ("#B25000", "rgba(245, 158, 11, 0.14)"),
+    "Ready": ("#007D4B", "rgba(16, 185, 129, 0.13)"),
+    "Published": ("#1D1D1F", "rgba(29, 29, 31, 0.08)"),
+    "Skipped": ("#6E6E73", "rgba(110, 110, 115, 0.12)"),
+    "Draft": ("#0071E3", "rgba(0, 113, 227, 0.10)"),
 }
 
 st.set_page_config(
-    page_title="Creator Studio Agent",
-    page_icon="🎬",
+    page_title="Creator Studio",
+    page_icon="",
     layout="wide",
     initial_sidebar_state="auto",
 )
@@ -85,182 +85,222 @@ st.markdown(
     """<link rel="manifest" href="/app/static/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/app/static/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0B0F19">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#F5F5F7">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
-  html, body, [class*="css"] { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+  html, body, [class*="css"] {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    color: #1D1D1F;
+    -webkit-font-smoothing: antialiased;
+  }
   .stApp {
-    background:
-      radial-gradient(900px 420px at 85% -10%, rgba(124, 107, 255, 0.16), transparent 60%),
-      radial-gradient(700px 360px at 10% 0%, rgba(56, 189, 248, 0.10), transparent 55%),
-      #0B0F19;
+    background-color: #FFFFFF;
   }
   header[data-testid="stHeader"] {
-    background: rgba(11, 15, 25, 0.72);
-    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.80);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
   }
   #MainMenu, footer { visibility: hidden; }
   [data-testid="stHeaderActionElements"] { display: none; }
   .block-container {
-    padding-top: 3.35rem;
-    padding-bottom: 3.5rem;
-    max-width: 1220px;
+    padding-top: 3.6rem;
+    padding-bottom: 4rem;
+    max-width: 1080px;
   }
-  h1, h2, h3 {
-    font-family: 'Plus Jakarta Sans', sans-serif !important;
-    letter-spacing: -0.03em;
+  h1, h2, h3, h4, h5 {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif !important;
+    color: #1D1D1F !important;
+    letter-spacing: -0.025em;
+    font-weight: 600 !important;
   }
-  .hero {
-    position: relative;
-    padding: 1.5rem 1.7rem;
-    border-radius: 22px;
-    background: linear-gradient(135deg, rgba(24, 33, 58, 0.94) 0%, rgba(33, 45, 79, 0.88) 55%, rgba(65, 56, 130, 0.78) 100%);
-    border: 1px solid rgba(148, 163, 184, 0.18);
-    box-shadow: 0 20px 44px -24px rgba(0, 0, 0, 0.75);
-    color: #F8FAFC;
-    margin-bottom: 1.25rem;
+  /* Apple Pro dark showcase banner */
+  .apple-hero {
+    padding: 2.1rem 2.2rem;
+    border-radius: 26px;
+    background: linear-gradient(180deg, #000000 0%, #161617 100%);
+    color: #F5F5F7;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(0, 0, 0, 0.12);
   }
-  .hero-kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: .4rem;
-    padding: .24rem .65rem;
-    border-radius: 999px;
-    background: rgba(124, 107, 255, 0.18);
-    border: 1px solid rgba(167, 139, 250, 0.35);
-    color: #DDD6FE;
-    font-size: .72rem;
-    letter-spacing: .09em;
+  .apple-kicker {
+    color: #2997FF;
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .04em;
     text-transform: uppercase;
-    font-weight: 700;
   }
-  .hero h1 {
-    color: #FFFFFF;
-    font-size: 2.05rem;
-    line-height: 1.14;
-    margin: .6rem 0 .45rem 0;
+  .apple-hero h1 {
+    color: #F5F5F7 !important;
+    font-size: 2.35rem;
+    line-height: 1.08;
+    font-weight: 600 !important;
+    letter-spacing: -0.035em;
+    margin: .45rem 0 .55rem 0;
   }
-  .hero p {
-    color: #CBD5E1;
+  .apple-hero p {
+    color: #A1A1A6;
+    font-size: 1.02rem;
+    line-height: 1.48;
     margin: 0;
-    max-width: 720px;
-    font-size: .96rem;
+    max-width: 660px;
+  }
+  /* Apple Auth Bento */
+  .apple-auth-hero {
+    padding: 2.3rem 2.1rem;
+    border-radius: 28px;
+    background: linear-gradient(180deg, #000000 0%, #1D1D1F 100%);
+    color: #F5F5F7;
+  }
+  .apple-auth-hero h1 {
+    color: #F5F5F7 !important;
+    font-size: 2.5rem;
+    line-height: 1.07;
+    letter-spacing: -0.038em;
+    margin: .5rem 0 .65rem 0;
+  }
+  .apple-auth-hero p {
+    color: #A1A1A6;
+    font-size: 1.02rem;
     line-height: 1.5;
+    margin-bottom: 1.5rem;
   }
-  .auth-showcase {
-    padding: 1.8rem 1.7rem;
-    border-radius: 24px;
-    background: linear-gradient(155deg, rgba(20, 28, 48, 0.95) 0%, rgba(32, 42, 76, 0.88) 65%, rgba(82, 65, 168, 0.65) 100%);
-    border: 1px solid rgba(148, 163, 184, 0.2);
-    box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.8);
-  }
-  .auth-showcase h1 {
-    color: #FFFFFF;
-    font-size: 2.15rem;
-    line-height: 1.12;
-    margin: .75rem 0 .65rem 0;
-  }
-  .auth-showcase p {
-    color: #CBD5E1;
-    font-size: .97rem;
-    line-height: 1.55;
-    margin-bottom: 1.2rem;
-  }
-  .feature-item {
-    display: flex;
-    align-items: flex-start;
-    gap: .75rem;
-    padding: .75rem .9rem;
-    border-radius: 14px;
-    background: rgba(11, 15, 25, 0.45);
-    border: 1px solid rgba(148, 163, 184, 0.14);
-    margin-bottom: .6rem;
-  }
-  .feature-icon { font-size: 1.15rem; line-height: 1.2; }
-  .feature-title { font-weight: 600; color: #F8FAFC; font-size: .92rem; }
-  .feature-desc { color: #94A3B8; font-size: .83rem; margin-top: .12rem; }
-  div[data-testid="stMetric"] {
-    background: rgba(19, 26, 43, 0.78);
-    border: 1px solid rgba(148, 163, 184, 0.15);
-    border-top: 2px solid rgba(124, 107, 255, 0.65);
-    padding: 1rem 1.05rem;
+  .apple-spec-row {
+    padding: .95rem 1.05rem;
     border-radius: 16px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: .65rem;
+  }
+  .apple-spec-title {
+    color: #F5F5F7;
+    font-weight: 600;
+    font-size: .94rem;
+  }
+  .apple-spec-desc {
+    color: #A1A1A6;
+    font-size: .84rem;
+    margin-top: .18rem;
+    line-height: 1.4;
+  }
+  /* Apple Light Bento Metric Cards */
+  div[data-testid="stMetric"] {
+    background: #F5F5F7;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    padding: 1.15rem 1.2rem;
+    border-radius: 20px;
     font-variant-numeric: tabular-nums;
   }
   div[data-testid="stMetricLabel"] {
-    color: #94A3B8 !important;
+    color: #6E6E73 !important;
     font-size: .82rem !important;
     font-weight: 500 !important;
   }
   div[data-testid="stMetricValue"] {
-    color: #F8FAFC !important;
-    font-weight: 700 !important;
+    color: #1D1D1F !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.03em !important;
   }
+  /* Forms & bordered containers */
   div[data-testid="stForm"] {
-    background: rgba(19, 26, 43, 0.62);
-    border: 1px solid rgba(148, 163, 184, 0.16);
-    border-radius: 18px;
-    padding: 1.15rem;
+    background: #F5F5F7;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 22px;
+    padding: 1.35rem;
+  }
+  div[data-testid="stVerticalBlockBorderWrapper"] {
+    border-radius: 20px !important;
+    border-color: rgba(0, 0, 0, 0.08) !important;
+    background: #F5F5F7;
   }
   section[data-testid="stSidebar"] {
-    background: #0F1524;
-    border-right: 1px solid rgba(148, 163, 184, 0.12);
+    background: #F5F5F7;
+    border-right: 1px solid rgba(0, 0, 0, 0.08);
   }
-  .user-pill {
+  /* Apple Pill Buttons */
+  .stButton button, .stDownloadButton button {
+    border-radius: 980px !important;
+    min-height: 42px;
+    font-weight: 500 !important;
+    font-size: .9rem !important;
+    padding: .45rem 1.15rem !important;
+    transition: background-color .15s ease, transform .12s ease;
+  }
+  .stButton button[kind="primary"] {
+    background-color: #0071E3 !important;
+    color: #FFFFFF !important;
+    border: none !important;
+  }
+  .stButton button[kind="primary"]:hover {
+    background-color: #0077ED !important;
+  }
+  .stButton button[kind="secondary"], .stDownloadButton button {
+    background-color: #F5F5F7 !important;
+    color: #1D1D1F !important;
+    border: 1px solid rgba(0, 0, 0, 0.09) !important;
+  }
+  .stButton button[kind="secondary"]:hover, .stDownloadButton button:hover {
+    background-color: #E8E8ED !important;
+  }
+  /* Inputs */
+  .stTextInput input, .stTextArea textarea, .stSelectbox div[data-baseweb="select"] > div {
+    background-color: #FFFFFF !important;
+    border-color: #D2D2D7 !important;
+    border-radius: 12px !important;
+    color: #1D1D1F !important;
+  }
+  .stTextInput input:focus, .stTextArea textarea:focus {
+    border-color: #0071E3 !important;
+    box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.18) !important;
+  }
+  /* Pills & Badges */
+  .apple-user-pill {
     display: inline-flex;
     align-items: center;
-    gap: .45rem;
-    padding: .38rem .8rem;
-    border-radius: 999px;
-    background: rgba(124, 107, 255, 0.16);
-    border: 1px solid rgba(124, 107, 255, 0.35);
-    color: #E2E8F0;
-    font-size: .84rem;
+    gap: .4rem;
+    padding: .34rem .8rem;
+    border-radius: 980px;
+    background: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.09);
+    color: #1D1D1F;
+    font-size: .82rem;
     font-weight: 600;
     margin-bottom: .5rem;
   }
   .status-badge {
     display: inline-block;
-    padding: .18rem .58rem;
-    border-radius: 999px;
+    padding: .2rem .62rem;
+    border-radius: 980px;
     font-size: .74rem;
     font-weight: 600;
-    letter-spacing: .01em;
   }
-  .platform-chip {
+  .apple-chip {
     display: inline-block;
-    padding: .2rem .55rem;
-    border-radius: 8px;
-    background: rgba(148, 163, 184, 0.12);
-    color: #CBD5E1;
+    padding: .2rem .6rem;
+    border-radius: 980px;
+    background: #E8E8ED;
+    color: #1D1D1F;
     font-size: .75rem;
     font-weight: 500;
     margin-right: .35rem;
   }
-  .stButton button, .stDownloadButton button {
-    border-radius: 12px !important;
-    min-height: 44px;
-    font-weight: 600 !important;
-    transition: transform .12s ease, border-color .12s ease;
+  .apple-note {
+    font-size: .82rem;
+    color: #6E6E73;
+    margin-top: .9rem;
   }
-  .stButton button:hover, .stDownloadButton button:hover { transform: translateY(-1px); }
-  .stTextInput input, .stTextArea textarea, .stSelectbox div[data-baseweb="select"] > div {
-    border-radius: 12px !important;
-  }
-  .small-note { font-size: .82rem; color: #94A3B8; margin-top: .75rem; }
   @media (max-width: 768px) {
     .block-container {
-      padding-top: 3.15rem;
-      padding-left: .8rem;
-      padding-right: .8rem;
+      padding-top: 3.35rem;
+      padding-left: .9rem;
+      padding-right: .9rem;
       padding-bottom: 4.5rem;
     }
-    .hero { padding: 1.15rem 1.15rem; border-radius: 18px; }
-    .hero h1 { font-size: 1.5rem; }
-    .auth-showcase { padding: 1.25rem; border-radius: 18px; margin-bottom: .9rem; }
-    .auth-showcase h1 { font-size: 1.55rem; }
-    div[data-testid="stMetric"] { padding: .8rem .85rem; }
+    .apple-hero { padding: 1.45rem 1.3rem; border-radius: 20px; }
+    .apple-hero h1 { font-size: 1.7rem; }
+    .apple-auth-hero { padding: 1.5rem 1.35rem; border-radius: 22px; margin-bottom: 1rem; }
+    .apple-auth-hero h1 { font-size: 1.78rem; }
+    div[data-testid="stMetric"] { padding: .85rem .9rem; border-radius: 16px; }
   }
 </style>""",
     unsafe_allow_html=True,
@@ -268,7 +308,7 @@ st.markdown(
 
 
 def _status_badge_html(status: str) -> str:
-    fg, bg = STATUS_STYLES.get(status, ("#CBD5E1", "rgba(148, 163, 184, 0.16)"))
+    fg, bg = STATUS_STYLES.get(status, ("#1D1D1F", "rgba(29, 29, 31, 0.08)"))
     return f"<span class='status-badge' style='color:{fg};background:{bg};'>{status}</span>"
 
 
@@ -318,49 +358,38 @@ def render_auth_gate() -> None:
     left, right = st.columns([1.05, 1.0], gap="large")
     with left:
         st.markdown(
-            """
-            <div class="auth-showcase">
-              <div class="hero-kicker">🎬 Creator Studio Agent</div>
-              <h1>Create smarter. Stay consistent everywhere.</h1>
-              <p>Your private AI content studio across Web, Desktop, and Mobile — built to keep your brand voice, drafts, calendar, and analytics in one place.</p>
-              <div class="feature-item">
-                <div class="feature-icon">⚡</div>
-                <div>
-                  <div class="feature-title">Publish-ready scripts & hooks</div>
-                  <div class="feature-desc">Generate Reels, YouTube outlines, SEO captions, and weekly plans in your natural voice.</div>
-                </div>
-              </div>
-              <div class="feature-item">
-                <div class="feature-icon">📅</div>
-                <div>
-                  <div class="feature-title">Library, calendar & performance</div>
-                  <div class="feature-desc">Track views, saves, and follower growth so your AI agent learns what resonates.</div>
-                </div>
-              </div>
-              <div class="feature-item">
-                <div class="feature-icon">🔒</div>
-                <div>
-                  <div class="feature-title">Private per-creator accounts</div>
-                  <div class="feature-desc">Sign in with your username, phone number, or email — just like Instagram or Snapchat.</div>
-                </div>
-              </div>
-            </div>
-            """,
+            """<div class="apple-auth-hero">
+  <div class="apple-kicker">Creator Studio</div>
+  <h1>Think. Script. Publish.</h1>
+  <p>A personal AI workspace designed with clarity. Keep your brand voice, drafts, schedule, and performance insights synchronized across Web, Desktop, and Mobile.</p>
+  <div class="apple-spec-row">
+    <div class="apple-spec-title">Precision Content Studio</div>
+    <div class="apple-spec-desc">Generate structured Reels, YouTube outlines, SEO captions, and weekly plans tailored to your voice.</div>
+  </div>
+  <div class="apple-spec-row">
+    <div class="apple-spec-title">Unified Library &amp; Calendar</div>
+    <div class="apple-spec-desc">Move seamlessly from raw ideas to scheduled drops and real engagement tracking.</div>
+  </div>
+  <div class="apple-spec-row">
+    <div class="apple-spec-title">Private Creator Account</div>
+    <div class="apple-spec-desc">Sign in with your username, phone number, or email and a unique password.</div>
+  </div>
+</div>""",
             unsafe_allow_html=True,
         )
 
     with right:
-        login_tab, signup_tab = st.tabs(["Log in", "Create account"])
+        login_tab, signup_tab = st.tabs(["Sign in", "Create account"])
 
         with login_tab:
             with st.form("login_form"):
-                st.subheader("Welcome back")
+                st.subheader("Sign in to Creator Studio")
                 identifier = st.text_input(
                     "Username, phone number, or email",
-                    placeholder="e.g. srujan.creates, +447700900123, or you@example.com",
+                    placeholder="srujan.creates, +447700900123, or name@example.com",
                 )
                 password = st.text_input("Password", type="password")
-                submitted = st.form_submit_button("Log in", type="primary", use_container_width=True)
+                submitted = st.form_submit_button("Continue", type="primary", use_container_width=True)
             if submitted:
                 try:
                     user = authenticate_user(identifier, password)
@@ -370,17 +399,17 @@ def render_auth_gate() -> None:
 
         with signup_tab:
             with st.form("signup_form"):
-                st.subheader("Create your studio account")
+                st.subheader("Create your Creator ID")
                 full_name = st.text_input("Full name (optional)", placeholder="Srujan Pandiri")
                 username = st.text_input("Username", placeholder="srujan.creates")
                 c1, c2 = st.columns(2)
-                email = c1.text_input("Email", placeholder="you@example.com")
+                email = c1.text_input("Email", placeholder="name@example.com")
                 phone = c2.text_input("Phone number", placeholder="+447700900123")
                 st.caption("Provide an email address, a phone number, or both.")
                 password = st.text_input(
                     "Password",
                     type="password",
-                    help="At least 8 characters with at least one letter and one number.",
+                    help="At least 8 characters including a letter and a number.",
                 )
                 confirm = st.text_input("Confirm password", type="password")
                 created = st.form_submit_button("Create account", type="primary", use_container_width=True)
@@ -400,7 +429,10 @@ def render_auth_gate() -> None:
                     except ValueError as exc:
                         st.error(str(exc))
 
-        st.caption("📱 Mobile: Share → Add to Home Screen · 💻 Desktop: run `python desktop_app.py`")
+        st.markdown(
+            "<div class='apple-note'>Install on iPhone or Android via Share → Add to Home Screen, or launch the Desktop app with <code>python desktop_app.py</code>.</div>",
+            unsafe_allow_html=True,
+        )
 
 
 current_user = _resolve_active_user()
@@ -426,7 +458,7 @@ def call_agent(prompt: str, history: list[dict[str, str]] | None = None, use_web
 
 def show_header(kicker: str, title: str, description: str) -> None:
     st.markdown(
-        f'<div class="hero"><div class="hero-kicker">{kicker}</div><h1>{title}</h1><p>{description}</p></div>',
+        f'<div class="apple-hero"><div class="apple-kicker">{kicker}</div><h1>{title}</h1><p>{description}</p></div>',
         unsafe_allow_html=True,
     )
 
@@ -439,9 +471,9 @@ def render_overview() -> None:
     profile = get_profile(user_id=USER_ID)
     display_name = profile.get("creator_name") or f"@{current_user['username']}"
     show_header(
-        f"Welcome back · @{current_user['username']}",
-        f"{display_name}'s Command Centre",
-        "Jump straight into creating scripts, brainstorming with your AI strategist, or planning this week's drops.",
+        f"@{current_user['username']}",
+        f"{display_name}.",
+        "Everything you need to ideate, script, schedule, and learn from what resonates — in one calm workspace.",
     )
     drafts = list_drafts(limit=500, user_id=USER_ID)
     upcoming = [
@@ -457,27 +489,27 @@ def render_overview() -> None:
     c.metric("Total views", f'{metrics["views"]:,}')
     d.metric("Followers +", f'{metrics["followers_gained"]:,}')
 
-    st.markdown("##### Quick launch")
+    st.markdown("##### Quick actions")
     q1, q2, q3, q4 = st.columns(4)
-    q1.button("⚡ New Script", on_click=_go_to, args=("Content Studio",), use_container_width=True, type="primary")
-    q2.button("💬 Chat Agent", on_click=_go_to, args=("Chat Agent",), use_container_width=True)
-    q3.button("📅 Schedule", on_click=_go_to, args=("Publishing Calendar",), use_container_width=True)
-    q4.button("📊 Log Stats", on_click=_go_to, args=("Performance",), use_container_width=True)
+    q1.button("New Script", on_click=_go_to, args=("Content Studio",), use_container_width=True, type="primary")
+    q2.button("Chat Agent", on_click=_go_to, args=("Chat Agent",), use_container_width=True)
+    q3.button("Schedule", on_click=_go_to, args=("Publishing Calendar",), use_container_width=True)
+    q4.button("Log Stats", on_click=_go_to, args=("Performance",), use_container_width=True)
 
     left, right = st.columns([1.15, .85], gap="large")
     with left:
-        st.subheader("Creator workflow")
+        st.subheader("Workflow")
         suggestions = [
-            ("01", "Capture the raw idea", "Drop one honest observation into Content Studio — even one messy sentence works."),
-            ("02", "Lock in your cadence", "Schedule finished drafts in Publishing Calendar so ideas turn into consistent uploads."),
-            ("03", "Feed back real numbers", "Log views, saves, and shares so your AI partner spots what actually grows your audience."),
+            ("01", "Capture the idea", "Start in Studio with a single honest line and let the agent shape the structure."),
+            ("02", "Commit to a date", "Place finished scripts on your Publishing Calendar so momentum stays effortless."),
+            ("03", "Review the signal", "Log views, saves, and shares so your agent sharpens future hooks around real data."),
         ]
         for num, title, desc in suggestions:
             with st.container(border=True):
                 st.markdown(f"**{num} · {title}**")
                 st.caption(desc)
     with right:
-        st.subheader("Coming up next")
+        st.subheader("Up next")
         if upcoming:
             for item in upcoming[:5]:
                 with st.container(border=True):
@@ -487,9 +519,9 @@ def render_overview() -> None:
                     )
                     st.caption(f"{item['scheduled_date']} · {item['platform']} · {item['content_type']}")
         else:
-            st.info("Your calendar is clear. Click **Schedule** above to plan your next upload.")
+            st.info("Your calendar is clear. Select **Schedule** above to add your next post.")
     st.markdown(
-        f"<div class='small-note'>Private workspace for @{current_user['username']} · Model: {st.session_state.get('model_name', DEFAULT_GEMINI_MODEL)}</div>",
+        f"<div class='apple-note'>Signed in as @{current_user['username']} · Model: {st.session_state.get('model_name', DEFAULT_GEMINI_MODEL)}</div>",
         unsafe_allow_html=True,
     )
 
@@ -504,32 +536,32 @@ def _apply_studio_preset(task: str, platform: str, content_type: str, duration: 
 
 def render_studio() -> None:
     show_header(
-        "Content studio",
-        "From rough thought to publish-ready.",
-        "Pick a preset or customize your brief, then generate structured scripts, hooks, captions, or weekly plans.",
+        "Content Studio",
+        "From first thought to final script.",
+        "Choose a preset or tailor the brief below to generate publish-ready copy in your brand voice.",
     )
-    st.caption("Quick presets")
+    st.caption("Presets")
     p1, p2, p3, p4 = st.columns(4)
     p1.button(
-        "🎬 Reel Script",
+        "Reel Script",
         on_click=_apply_studio_preset,
         args=("Write an Instagram Reel script", "Instagram", "Reel", "30–45 seconds", "Storytelling"),
         use_container_width=True,
     )
     p2.button(
-        "📺 YouTube",
+        "YouTube",
         on_click=_apply_studio_preset,
         args=("Write a YouTube video plan/script", "YouTube", "Long-form video", "8–12 minutes", "Storytelling"),
         use_container_width=True,
     )
     p3.button(
-        "✍️ Captions",
+        "Captions",
         on_click=_apply_studio_preset,
         args=("Write a caption + SEO keywords", "Instagram", "Caption", "Flexible", "Direct and punchy"),
         use_container_width=True,
     )
     p4.button(
-        "🗓️ Weekly Plan",
+        "Weekly Plan",
         on_click=_apply_studio_preset,
         args=("Build a weekly content plan", "Instagram", "Other", "Flexible", "Use my saved voice"),
         use_container_width=True,
@@ -551,12 +583,12 @@ def render_studio() -> None:
 
     with st.form("studio_form"):
         c1, c2, c3 = st.columns(3)
-        task = c1.selectbox("What are we creating?", task_options, key="studio_form_task")
-        platform = c2.selectbox("Primary platform", platform_options, key="studio_form_platform")
-        content_type = c3.selectbox("Content format", type_options, key="studio_form_type")
+        task = c1.selectbox("Deliverable", task_options, key="studio_form_task")
+        platform = c2.selectbox("Platform", platform_options, key="studio_form_platform")
+        content_type = c3.selectbox("Format", type_options, key="studio_form_type")
         topic = st.text_area(
-            "Your topic, story or rough idea",
-            placeholder="Example: I moved to London for my master's and realised discipline matters more than motivation…",
+            "Topic or rough idea",
+            placeholder="Example: Moving to London for my master's taught me discipline matters more than motivation.",
             height=115,
         )
         c4, c5, c6 = st.columns(3)
@@ -564,23 +596,23 @@ def render_studio() -> None:
             "Language",
             ["Use my saved brand language", "Telugu-English mix", "Telugu", "English", "Other / specify in brief"],
         )
-        duration = c5.selectbox("Target length", duration_options, key="studio_form_duration")
-        tone = c6.selectbox("Delivery style", tone_options, key="studio_form_tone")
+        duration = c5.selectbox("Length", duration_options, key="studio_form_duration")
+        tone = c6.selectbox("Style", tone_options, key="studio_form_tone")
         extra = st.text_area(
-            "Must-include points, CTA or constraints (optional)",
-            placeholder="Mention the lesson, include a question at the end, avoid sounding preachy…",
+            "Notes or constraints (optional)",
+            placeholder="Include a reflection at the end, keep pacing tight, avoid clichés.",
             height=75,
         )
         use_web = st.checkbox(
-            "Research current trends / references on the web",
+            "Include web research",
             value=False,
             help="Uses web search during generation when supported by your provider tier.",
         )
-        submitted = st.form_submit_button("✨ Create with AI", type="primary", use_container_width=True)
+        submitted = st.form_submit_button("Generate draft", type="primary", use_container_width=True)
 
     if submitted:
         if not topic.strip():
-            st.warning("Add a topic or rough idea first. Even one sentence is enough.")
+            st.warning("Add a topic or rough idea first.")
         else:
             prompt = f"""Create this content deliverable.
 Task: {task}
@@ -594,28 +626,28 @@ Additional constraints: {extra or 'None'}
 
 Use my saved creator profile and memories. Make the result ready to use, not just advice. Add a title at the top. For short video scripts, include a timestamped beat structure, spoken lines, visual/B-roll cues and on-screen text. For YouTube, include a strong title, thumbnail concept, opening hook and a story-led outline or full script. For captions, include searchable phrases and 3–5 relevant hashtags. For a weekly plan, make the cadence realistic and varied. State any assumptions briefly."""
             try:
-                with st.spinner("Crafting your draft…"):
+                with st.spinner("Generating draft…"):
                     result = call_agent(prompt, use_web=use_web)
                 st.session_state.studio_output = result
                 st.session_state.studio_title = topic.strip()[:75]
                 st.session_state.studio_platform = platform
                 st.session_state.studio_type = content_type
             except Exception as exc:
-                st.error(f"The agent couldn't complete this request: {exc}")
-                st.caption("Check your API key, model access, and internet connection, then try again.")
+                st.error(f"Unable to complete request: {exc}")
+                st.caption("Verify your API key, model selection, and connection, then try again.")
 
     if st.session_state.studio_output:
         words = len(st.session_state.studio_output.split())
         est_sec = max(10, round(words / 2.3))
         st.divider()
         head_l, head_r = st.columns([3, 1])
-        head_l.subheader("Your generated draft")
-        head_r.caption(f"📝 {words} words · ~{est_sec}s read")
+        head_l.subheader("Generated draft")
+        head_r.caption(f"{words} words · ~{est_sec}s spoken")
         with st.container(border=True):
             st.markdown(st.session_state.studio_output)
 
-        with st.expander("Save to library or add to calendar", expanded=True):
-            title = st.text_input("Draft title", value=st.session_state.studio_title, key="save_studio_title")
+        with st.expander("Save or schedule", expanded=True):
+            title = st.text_input("Title", value=st.session_state.studio_title, key="save_studio_title")
             c1, c2 = st.columns(2)
             save_platform = c1.selectbox(
                 "Platform",
@@ -631,11 +663,11 @@ Use my saved creator profile and memories. Make the result ready to use, not jus
             )
             c3, c4, c5 = st.columns(3)
             with c3:
-                if st.button("💾 Save draft", type="primary", use_container_width=True):
+                if st.button("Save Draft", type="primary", use_container_width=True):
                     draft_id = save_draft(title, save_platform, save_type, st.session_state.studio_output, user_id=USER_ID)
                     st.success(f"Saved as draft #{draft_id}.")
             with c4:
-                if st.button("📅 Schedule tomorrow", use_container_width=True):
+                if st.button("Schedule Tomorrow", use_container_width=True):
                     sched_type = save_type if save_type in ["Reel", "Short", "Long-form video", "Carousel", "Story", "Other"] else "Other"
                     add_calendar_item(
                         title,
@@ -648,7 +680,7 @@ Use my saved creator profile and memories. Make the result ready to use, not jus
                     st.success("Added to tomorrow's calendar.")
             with c5:
                 st.download_button(
-                    "⬇️ Export .md",
+                    "Export Markdown",
                     data=st.session_state.studio_output,
                     file_name="creator_draft.md",
                     mime="text/markdown",
@@ -663,7 +695,7 @@ def _send_chat_prompt(prompt: str) -> None:
         st.markdown(prompt)
     with st.chat_message("assistant"):
         try:
-            with st.spinner("Thinking with your creator workspace…"):
+            with st.spinner("Thinking…"):
                 answer = call_agent(
                     prompt,
                     history=previous,
@@ -678,24 +710,24 @@ def _send_chat_prompt(prompt: str) -> None:
 
 def render_chat() -> None:
     show_header(
-        "Agent workspace",
-        "Your creative strategist, always on.",
-        "Brainstorm hooks, audit past drafts, plan your calendar, or ask about your performance data.",
+        "Chat Agent",
+        "Strategy in real time.",
+        "Refine hooks, search your library, plan your week, or review performance with your AI partner.",
     )
     if st.session_state.chat_history:
         _, clear_col = st.columns([5, 1])
-        if clear_col.button("🗑️ Clear chat", use_container_width=True):
+        if clear_col.button("Clear chat", use_container_width=True):
             st.session_state.chat_history = []
             st.rerun()
     else:
-        st.caption("Try a quick starter")
+        st.caption("Suggested prompts")
         s1, s2, s3 = st.columns(3)
         starter = None
-        if s1.button("🎬 3 Reel Hooks", use_container_width=True):
+        if s1.button("3 Reel Hooks", use_container_width=True):
             starter = "Give me 3 strong Instagram Reel hook ideas tailored to my creator profile."
-        if s2.button("📅 Weekly Plan", use_container_width=True):
+        if s2.button("Weekly Plan", use_container_width=True):
             starter = "Check my content calendar and suggest a realistic 5-post plan for this week."
-        if s3.button("📊 Audit Metrics", use_container_width=True):
+        if s3.button("Audit Metrics", use_container_width=True):
             starter = "Check my performance summary and tell me what content angles to double down on."
         if starter:
             _send_chat_prompt(starter)
@@ -705,19 +737,19 @@ def render_chat() -> None:
         with st.chat_message(message["role"]):
             st.markdown(message["content"])
 
-    prompt = st.chat_input("Ask your creator agent…")
+    prompt = st.chat_input("Ask Creator Studio…")
     if prompt:
         _send_chat_prompt(prompt)
 
 
 def render_library() -> None:
     show_header(
-        "Content library",
-        "Your creative vault.",
-        "Filter, search, revisit, and export your saved scripts and captions.",
+        "Content Library",
+        "Every draft, organized.",
+        "Search, filter by platform, revisit, and export your saved scripts and captions.",
     )
     f1, f2 = st.columns([2, 1.4])
-    query = f1.text_input("Search drafts", placeholder="Search by title, keyword, or topic…")
+    query = f1.text_input("Search", placeholder="Search by title, keyword, or topic…")
     plat_filter = f2.segmented_control(
         "Platform",
         ["All", "Instagram", "YouTube", "TikTok", "Other"],
@@ -731,59 +763,59 @@ def render_library() -> None:
     if active_filter != "All":
         drafts = [d for d in drafts if d["platform"] == active_filter]
 
-    st.caption(f"{len(drafts)} draft(s) shown")
+    st.caption(f"{len(drafts)} draft(s)")
     if not drafts:
-        st.info("No matching drafts yet. Generate a draft in **Content Studio** and click **Save draft**.")
+        st.info("No matching drafts yet. Generate content in **Studio** and select **Save Draft**.")
     for draft in drafts:
         words = len(draft["body"].split())
         with st.expander(f"{draft['title']} · {draft['platform']} · {draft['content_type']} (#{draft['id']})"):
             st.markdown(
-                f"{_status_badge_html(draft['status'])} &nbsp; <span class='platform-chip'>{draft['platform']}</span>"
-                f"<span class='platform-chip'>{draft['content_type']}</span>"
-                f"<span class='platform-chip'>{words} words</span>",
+                f"{_status_badge_html(draft['status'])} &nbsp; <span class='apple-chip'>{draft['platform']}</span>"
+                f"<span class='apple-chip'>{draft['content_type']}</span>"
+                f"<span class='apple-chip'>{words} words</span>",
                 unsafe_allow_html=True,
             )
             st.caption(f"Created {draft['created_at']}")
             st.markdown(draft["body"])
             col1, col2 = st.columns(2)
             col1.download_button(
-                "⬇️ Download Markdown",
+                "Download Markdown",
                 data=draft["body"],
                 file_name=f"draft_{draft['id']}.md",
                 mime="text/markdown",
                 key=f"download_draft_{draft['id']}",
                 use_container_width=True,
             )
-            if col2.button("🗑️ Delete draft", key=f"delete_draft_{draft['id']}", use_container_width=True):
+            if col2.button("Delete", key=f"delete_draft_{draft['id']}", use_container_width=True):
                 delete_draft(int(draft["id"]), user_id=USER_ID)
                 st.rerun()
 
 
 def render_calendar() -> None:
     show_header(
-        "Publishing calendar",
-        "Turn ideas into a reliable schedule.",
-        "Plan publish dates and track production status from Planned to Published.",
+        "Publishing Calendar",
+        "Consistency, scheduled.",
+        "Plan upcoming release dates and track production status from Planned to Published.",
     )
     with st.form("calendar_add_form"):
-        st.subheader("Schedule a content slot")
-        title = st.text_input("Post / video title", placeholder="The habit that changed my mornings")
+        st.subheader("Schedule a post")
+        title = st.text_input("Title", placeholder="The habit that changed my mornings")
         c1, c2, c3 = st.columns(3)
         platform = c1.selectbox("Platform", ["Instagram", "YouTube", "TikTok", "Other"], key="calendar_platform")
         content_type = c2.selectbox(
             "Format", ["Reel", "Short", "Long-form video", "Carousel", "Story", "Other"], key="calendar_type"
         )
         scheduled_date = c3.date_input("Publish date", value=date.today() + timedelta(days=1))
-        notes = st.text_input("Production notes (optional)", placeholder="Film after class; pair with saved library draft")
-        add = st.form_submit_button("📅 Add to calendar", type="primary", use_container_width=True)
+        notes = st.text_input("Notes (optional)", placeholder="Film after class; pair with library draft")
+        add = st.form_submit_button("Add to calendar", type="primary", use_container_width=True)
     if add:
         add_calendar_item(title, platform, content_type, scheduled_date.isoformat(), notes=notes, user_id=USER_ID)
         st.success("Added to your publishing calendar.")
 
     st.divider()
     left, right = st.columns(2)
-    start = left.date_input("Show from", value=date.today() - timedelta(days=7), key="cal_start")
-    end = right.date_input("Show until", value=date.today() + timedelta(days=30), key="cal_end")
+    start = left.date_input("From", value=date.today() - timedelta(days=7), key="cal_start")
+    end = right.date_input("To", value=date.today() + timedelta(days=30), key="cal_end")
     if start > end:
         st.warning("The start date must be before the end date.")
         return
@@ -825,28 +857,28 @@ def render_calendar() -> None:
 
 def render_performance() -> None:
     show_header(
-        "Performance tracker",
-        "Measure what actually earns attention.",
-        "Log post results so your AI strategist can spot winning formats and double down on what works.",
+        "Performance",
+        "Signal over noise.",
+        "Track post outcomes so your AI partner can identify what consistently earns attention.",
     )
     summary = performance_summary(user_id=USER_ID)
     c1, c2, c3, c4 = st.columns(4)
-    c1.metric("Posts tracked", summary["posts"])
+    c1.metric("Posts", summary["posts"])
     c2.metric("Total views", f'{summary["views"]:,}')
-    c3.metric("Engagement / views", f'{summary["engagement_rate_by_views"]}%')
-    c4.metric("Followers gained", f'{summary["followers_gained"]:,}')
+    c3.metric("Engagement", f'{summary["engagement_rate_by_views"]}%')
+    c4.metric("Followers +", f'{summary["followers_gained"]:,}')
     if summary["best_post"]:
-        st.success(f"🏆 Top post: **{summary['best_post']['title']}** · {summary['best_post']['views']:,} views")
+        st.info(f"Top post: **{summary['best_post']['title']}** · {summary['best_post']['views']:,} views")
 
     rows = list_performance(limit=100, user_id=USER_ID)
     if rows:
         df = pd.DataFrame(rows)
         platform_views = df.groupby("platform", as_index=True)["views"].sum()
         st.subheader("Views by platform")
-        st.bar_chart(platform_views)
+        st.bar_chart(platform_views, color="#0071E3")
 
     with st.form("performance_form"):
-        st.subheader("Log a published post")
+        st.subheader("Log post results")
         title = st.text_input("Post title")
         c1, c2 = st.columns(2)
         platform = c1.selectbox("Platform", ["Instagram", "YouTube", "TikTok", "Other"], key="perf_platform")
@@ -859,8 +891,8 @@ def render_performance() -> None:
         shares = cols2[0].number_input("Shares", min_value=0, step=1)
         saves = cols2[1].number_input("Saves", min_value=0, step=1)
         followers = cols2[2].number_input("Followers gained", min_value=0, step=1)
-        notes = st.text_input("What did you notice? (optional)", placeholder="Strong hook; posted at 7pm; topic got saves")
-        submit = st.form_submit_button("📊 Save performance", type="primary", use_container_width=True)
+        notes = st.text_input("Observations (optional)", placeholder="Strong opening hook; high saves")
+        submit = st.form_submit_button("Save metrics", type="primary", use_container_width=True)
     if submit:
         add_performance(
             title,
@@ -899,21 +931,21 @@ def render_performance() -> None:
             hide_index=True,
         )
     else:
-        st.caption("Your performance log is empty. Log your first post above to unlock platform analytics.")
+        st.caption("No posts logged yet. Add your first post above to unlock analytics.")
 
 
 def render_profile() -> None:
     show_header(
-        "Creator DNA & account",
-        "Shape your brand voice and security.",
-        "Everything your AI agent needs to sound like you — plus your personal login settings.",
+        "Creator Profile",
+        "Your brand, defined.",
+        "Configure your creative voice, long-term memory, and account security.",
     )
     dna_tab, memory_tab, security_tab = st.tabs(["Creator DNA", "Long-term Memory", "Account & Security"])
 
     with dna_tab:
         p = get_profile(user_id=USER_ID)
         with st.form("profile_form"):
-            creator_name = st.text_input("Creator / brand name", value=p["creator_name"])
+            creator_name = st.text_input("Creator or brand name", value=p["creator_name"])
             audience = st.text_input("Target audience", value=p["audience"])
             platforms = st.multiselect(
                 "Main platforms",
@@ -924,10 +956,10 @@ def render_profile() -> None:
             pillars = st.text_area("Content pillars (one per line)", value="\n".join(p["content_pillars"]), height=105)
             voice = st.text_area("Brand voice", value=p["voice"], height=90)
             goal = st.text_input("Posting goal", value=p["posting_goal"])
-            audience_problem = st.text_input("What problem do you help your audience with?", value=p["audience_problem"])
-            avoid = st.text_area("What should the agent avoid?", value=p["avoid"], height=70)
-            brand_notes = st.text_area("Extra brand notes", value=p["brand_notes"], height=90)
-            save = st.form_submit_button("Save creator profile", type="primary", use_container_width=True)
+            audience_problem = st.text_input("Core audience challenge", value=p["audience_problem"])
+            avoid = st.text_area("Avoid", value=p["avoid"], height=70)
+            brand_notes = st.text_area("Additional brand notes", value=p["brand_notes"], height=90)
+            save = st.form_submit_button("Save profile", type="primary", use_container_width=True)
         if save:
             update_profile(
                 {
@@ -944,18 +976,18 @@ def render_profile() -> None:
                 },
                 user_id=USER_ID,
             )
-            st.success("Creator profile updated. New generations will use it.")
+            st.success("Creator profile updated.")
             st.rerun()
 
     with memory_tab:
-        st.caption("Save preferences and lessons that carry into future sessions. Avoid storing sensitive personal data.")
+        st.caption("Durable preferences and lessons carried across future sessions.")
         with st.form("memory_form"):
             category = st.selectbox(
-                "Memory type", ["Creator preference", "Audience insight", "Brand rule", "Workflow", "Content lesson"]
+                "Category", ["Creator preference", "Audience insight", "Brand rule", "Workflow", "Content lesson"]
             )
             note = st.text_area(
-                "What should the agent remember?",
-                placeholder="My audience responds best to honest stories with one practical takeaway.",
+                "Memory note",
+                placeholder="My audience responds best to candid stories with one clear takeaway.",
             )
             add = st.form_submit_button("Save memory", type="primary", use_container_width=True)
         if add:
@@ -979,13 +1011,13 @@ def render_profile() -> None:
             st.caption("No saved memory notes yet.")
 
     with security_tab:
-        st.markdown(f"<div class='user-pill'>👤 @{current_user['username']}</div>", unsafe_allow_html=True)
+        st.markdown(f"<div class='apple-user-pill'>@{current_user['username']}</div>", unsafe_allow_html=True)
         with st.form("account_security_form"):
             c1, c2 = st.columns(2)
             new_email = c1.text_input("Email", value=current_user["email"])
             new_phone = c2.text_input("Phone number", value=current_user["phone"])
-            current_password = st.text_input("Current password (required to save changes)", type="password")
-            new_password = st.text_input("New password (leave blank to keep current)", type="password")
+            current_password = st.text_input("Current password (required to save)", type="password")
+            new_password = st.text_input("New password (optional)", type="password")
             save_acct = st.form_submit_button("Update account", type="primary", use_container_width=True)
         if save_acct:
             try:
@@ -996,7 +1028,7 @@ def render_profile() -> None:
                     new_phone=new_phone,
                     new_password=new_password,
                 )
-                st.success("Account settings updated.")
+                st.success("Account updated.")
                 st.rerun()
             except ValueError as exc:
                 st.error(str(exc))
@@ -1016,10 +1048,10 @@ st.session_state.sidebar_nav = st.session_state.active_page
 st.session_state.top_nav = SHORT_LABELS[st.session_state.active_page]
 
 with st.sidebar:
-    st.markdown("### 🎬 Creator Studio")
-    st.caption("Personal AI content workspace")
-    st.markdown(f"<div class='user-pill'>👤 @{current_user['username']}</div>", unsafe_allow_html=True)
-    if st.button("Log out", use_container_width=True):
+    st.markdown("### Creator Studio")
+    st.caption("Personal AI workspace")
+    st.markdown(f"<div class='apple-user-pill'>@{current_user['username']}</div>", unsafe_allow_html=True)
+    if st.button("Sign out", use_container_width=True):
         revoke_session(st.session_state.auth_token)
         st.session_state.auth_token = ""
         _reset_workspace_state()
@@ -1034,8 +1066,8 @@ with st.sidebar:
         label_visibility="collapsed",
     )
     st.divider()
-    st.markdown("**Agent settings**")
-    provider_label = st.selectbox("AI provider", ["Auto", "Gemini", "OpenAI"])
+    st.markdown("**Model & Provider**")
+    provider_label = st.selectbox("Provider", ["Auto", "Gemini", "OpenAI"])
     provider_choice = provider_label.lower()
     gemini_key, openai_key = get_configured_keys()
     active_provider = provider_choice
@@ -1058,26 +1090,25 @@ with st.sidebar:
     )
     st.session_state.provider_choice = provider_choice
     st.session_state.model_name = model_name.strip() or default_model
-    web_default = st.checkbox("Enable web research in Chat", value=False)
+    web_default = st.checkbox("Web research in Chat", value=False)
     st.session_state.web_research_default = web_default
     if provider_choice == "gemini" and gemini_key:
-        st.success("Gemini API key detected", icon="🔐")
+        st.success("Gemini API key active")
     elif provider_choice == "openai" and openai_key:
-        st.success("OpenAI API key detected", icon="🔐")
+        st.success("OpenAI API key active")
     elif provider_choice == "auto" and (gemini_key or openai_key):
         if gemini_key and openai_key:
-            st.success("Gemini & OpenAI keys detected", icon="🔐")
+            st.success("Gemini & OpenAI keys active")
         elif gemini_key:
-            st.success("Gemini API key detected", icon="🔐")
+            st.success("Gemini API key active")
         else:
-            st.success("OpenAI API key detected", icon="🔐")
+            st.success("OpenAI API key active")
     else:
-        st.warning("API key not set", icon="🔑")
-        st.caption("Add GEMINI_API_KEY or OPENAI_API_KEY to your .env file, then restart the app.")
+        st.warning("API key not set")
+        st.caption("Add GEMINI_API_KEY or OPENAI_API_KEY to .env or Secrets.")
     st.divider()
-    st.caption("Private per-user workspace · Mobile PWA & Desktop ready")
+    st.caption("Private per-user workspace · Web, Desktop & Mobile")
 
-# Clean single-row top navigation bar for fast desktop & mobile switching
 st.segmented_control(
     "Navigate",
     list(SHORT_LABELS.values()),
