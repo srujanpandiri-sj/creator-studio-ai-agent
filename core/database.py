@@ -45,17 +45,40 @@ def connect():
         conn.close()
 
 
+def _ensure_column(conn: sqlite3.Connection, table: str, column: str, definition: str) -> None:
+    columns = {row["name"] for row in conn.execute(f"PRAGMA table_info({table})").fetchall()}
+    if column not in columns:
+        conn.execute(f"ALTER TABLE {table} ADD COLUMN {column} {definition}")
+
+
 def init_db() -> None:
     with connect() as conn:
         conn.executescript(
             """
-            CREATE TABLE IF NOT EXISTS profile (
-                id INTEGER PRIMARY KEY CHECK (id = 1),
+            CREATE TABLE IF NOT EXISTS users (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                username TEXT NOT NULL UNIQUE,
+                email TEXT UNIQUE,
+                phone TEXT UNIQUE,
+                full_name TEXT NOT NULL DEFAULT '',
+                password_hash TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS sessions (
+                token TEXT PRIMARY KEY,
+                user_id INTEGER NOT NULL,
+                created_at TEXT NOT NULL,
+                expires_at TEXT NOT NULL,
+                FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
+            );
+            CREATE TABLE IF NOT EXISTS profiles (
+                user_id INTEGER PRIMARY KEY,
                 profile_json TEXT NOT NULL,
                 updated_at TEXT NOT NULL
             );
             CREATE TABLE IF NOT EXISTS drafts (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL DEFAULT 1,
                 title TEXT NOT NULL,
                 platform TEXT NOT NULL,
                 content_type TEXT NOT NULL,
@@ -66,6 +89,7 @@ def init_db() -> None:
             );
             CREATE TABLE IF NOT EXISTS calendar_items (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL DEFAULT 1,
                 title TEXT NOT NULL,
                 platform TEXT NOT NULL,
                 content_type TEXT NOT NULL,
@@ -78,12 +102,14 @@ def init_db() -> None:
             );
             CREATE TABLE IF NOT EXISTS memory_notes (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL DEFAULT 1,
                 category TEXT NOT NULL DEFAULT 'Creator preference',
                 note TEXT NOT NULL,
                 created_at TEXT NOT NULL
             );
             CREATE TABLE IF NOT EXISTS performance (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL DEFAULT 1,
                 title TEXT NOT NULL,
                 platform TEXT NOT NULL,
                 published_date TEXT NOT NULL,
@@ -98,21 +124,31 @@ def init_db() -> None:
             );
             """
         )
-        row = conn.execute("SELECT id FROM profile WHERE id = 1").fetchone()
-        if row is None:
-            conn.execute(
-                "INSERT INTO profile (id, profile_json, updated_at) VALUES (1, ?, ?)",
-                (json.dumps(DEFAULT_PROFILE, ensure_ascii=False), _now()),
-            )
+
+        # Migrate older single-user tables if needed.
+        for table in ("drafts", "calendar_items", "memory_notes", "performance"):
+            _ensure_column(conn, table, "user_id", "INTEGER NOT NULL DEFAULT 1")
+
+        legacy_table = conn.execute(
+            "SELECT name FROM sqlite_master WHERE type='table' AND name='profile'"
+        ).fetchone()
+        if legacy_table is not None:
+            legacy_row = conn.execute("SELECT profile_json, updated_at FROM profile WHERE id = 1").fetchone()
+            existing = conn.execute("SELECT user_id FROM profiles WHERE user_id = 1").fetchone()
+            if legacy_row is not None and existing is None:
+                conn.execute(
+                    "INSERT INTO profiles (user_id, profile_json, updated_at) VALUES (1, ?, ?)",
+                    (legacy_row["profile_json"], legacy_row["updated_at"]),
+                )
 
 
 def _now() -> str:
     return datetime.now().isoformat(timespec="seconds")
 
 
-def get_profile() -> dict[str, Any]:
+def get_profile(user_id: int = 1) -> dict[str, Any]:
     with connect() as conn:
-        row = conn.execute("SELECT profile_json FROM profile WHERE id = 1").fetchone()
+        row = conn.execute("SELECT profile_json FROM profiles WHERE user_id = ?", (user_id,)).fetchone()
     if not row:
         return DEFAULT_PROFILE.copy()
     try:
@@ -122,76 +158,82 @@ def get_profile() -> dict[str, Any]:
         return DEFAULT_PROFILE.copy()
 
 
-def update_profile(profile: dict[str, Any]) -> None:
+def update_profile(profile: dict[str, Any], user_id: int = 1) -> None:
     merged = {**DEFAULT_PROFILE, **profile}
     with connect() as conn:
         conn.execute(
-            "INSERT INTO profile (id, profile_json, updated_at) VALUES (1, ?, ?) "
-            "ON CONFLICT(id) DO UPDATE SET profile_json=excluded.profile_json, updated_at=excluded.updated_at",
-            (json.dumps(merged, ensure_ascii=False), _now()),
+            "INSERT INTO profiles (user_id, profile_json, updated_at) VALUES (?, ?, ?) "
+            "ON CONFLICT(user_id) DO UPDATE SET profile_json=excluded.profile_json, updated_at=excluded.updated_at",
+            (user_id, json.dumps(merged, ensure_ascii=False), _now()),
         )
 
 
-def save_draft(title: str, platform: str, content_type: str, body: str, status: str = "Draft") -> int:
+def save_draft(
+    title: str, platform: str, content_type: str, body: str, status: str = "Draft", user_id: int = 1
+) -> int:
     title = title.strip() or "Untitled content"
     now = _now()
     with connect() as conn:
         cur = conn.execute(
-            "INSERT INTO drafts (title, platform, content_type, body, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
-            (title, platform, content_type, body, status, now, now),
+            "INSERT INTO drafts (user_id, title, platform, content_type, body, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            (user_id, title, platform, content_type, body, status, now, now),
         )
         return int(cur.lastrowid)
 
 
-def list_drafts(query: str = "", limit: int = 100) -> list[dict[str, Any]]:
+def list_drafts(query: str = "", limit: int = 100, user_id: int = 1) -> list[dict[str, Any]]:
     with connect() as conn:
         if query.strip():
             needle = f"%{query.strip()}%"
             rows = conn.execute(
-                "SELECT * FROM drafts WHERE title LIKE ? OR body LIKE ? OR platform LIKE ? ORDER BY created_at DESC LIMIT ?",
-                (needle, needle, needle, limit),
+                "SELECT * FROM drafts WHERE user_id = ? AND (title LIKE ? OR body LIKE ? OR platform LIKE ?) ORDER BY created_at DESC LIMIT ?",
+                (user_id, needle, needle, needle, limit),
             ).fetchall()
         else:
-            rows = conn.execute("SELECT * FROM drafts ORDER BY created_at DESC LIMIT ?", (limit,)).fetchall()
+            rows = conn.execute(
+                "SELECT * FROM drafts WHERE user_id = ? ORDER BY created_at DESC LIMIT ?", (user_id, limit)
+            ).fetchall()
     return [dict(row) for row in rows]
 
 
-def get_draft(draft_id: int) -> dict[str, Any] | None:
+def get_draft(draft_id: int, user_id: int = 1) -> dict[str, Any] | None:
     with connect() as conn:
-        row = conn.execute("SELECT * FROM drafts WHERE id = ?", (draft_id,)).fetchone()
+        row = conn.execute("SELECT * FROM drafts WHERE id = ? AND user_id = ?", (draft_id, user_id)).fetchone()
     return dict(row) if row else None
 
 
-def delete_draft(draft_id: int) -> None:
+def delete_draft(draft_id: int, user_id: int = 1) -> None:
     with connect() as conn:
-        conn.execute("DELETE FROM drafts WHERE id = ?", (draft_id,))
+        conn.execute("DELETE FROM drafts WHERE id = ? AND user_id = ?", (draft_id, user_id))
 
 
 def add_calendar_item(
     title: str, platform: str, content_type: str, scheduled_date: str,
-    status: str = "Planned", notes: str = "", draft_id: int | None = None,
+    status: str = "Planned", notes: str = "", draft_id: int | None = None, user_id: int = 1,
 ) -> int:
     # Validate the date before writing it to the database.
     parsed = date.fromisoformat(scheduled_date)
     now = _now()
     with connect() as conn:
         cur = conn.execute(
-            "INSERT INTO calendar_items (title, platform, content_type, scheduled_date, status, notes, draft_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-            (title.strip() or "Untitled post", platform, content_type, parsed.isoformat(), status, notes, draft_id, now),
+            "INSERT INTO calendar_items (user_id, title, platform, content_type, scheduled_date, status, notes, draft_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (user_id, title.strip() or "Untitled post", platform, content_type, parsed.isoformat(), status, notes, draft_id, now),
         )
         return int(cur.lastrowid)
 
 
-def list_calendar(start_date: str | None = None, end_date: str | None = None, limit: int = 200) -> list[dict[str, Any]]:
-    clauses: list[str] = []
-    params: list[Any] = []
+def list_calendar(
+    start_date: str | None = None, end_date: str | None = None, limit: int = 200, user_id: int = 1
+) -> list[dict[str, Any]]:
+    clauses: list[str] = ["user_id = ?"]
+    params: list[Any] = [user_id]
     if start_date:
         clauses.append("scheduled_date >= ?")
         params.append(date.fromisoformat(start_date).isoformat())
     if end_date:
         clauses.append("scheduled_date <= ?")
         params.append(date.fromisoformat(end_date).isoformat())
-    where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+    where = f"WHERE {' AND '.join(clauses)}"
     params.append(limit)
     with connect() as conn:
         rows = conn.execute(
@@ -200,36 +242,39 @@ def list_calendar(start_date: str | None = None, end_date: str | None = None, li
     return [dict(row) for row in rows]
 
 
-def update_calendar_status(item_id: int, status: str) -> None:
+def update_calendar_status(item_id: int, status: str, user_id: int = 1) -> None:
     with connect() as conn:
-        conn.execute("UPDATE calendar_items SET status = ? WHERE id = ?", (status, item_id))
+        conn.execute("UPDATE calendar_items SET status = ? WHERE id = ? AND user_id = ?", (status, item_id, user_id))
 
 
-def add_memory_note(note: str, category: str = "Creator preference") -> int:
+def add_memory_note(note: str, category: str = "Creator preference", user_id: int = 1) -> int:
     if not note.strip():
         raise ValueError("Memory note cannot be empty")
     with connect() as conn:
         cur = conn.execute(
-            "INSERT INTO memory_notes (category, note, created_at) VALUES (?, ?, ?)",
-            (category.strip() or "Creator preference", note.strip(), _now()),
+            "INSERT INTO memory_notes (user_id, category, note, created_at) VALUES (?, ?, ?, ?)",
+            (user_id, category.strip() or "Creator preference", note.strip(), _now()),
         )
         return int(cur.lastrowid)
 
 
-def list_memory_notes(limit: int = 100) -> list[dict[str, Any]]:
+def list_memory_notes(limit: int = 100, user_id: int = 1) -> list[dict[str, Any]]:
     with connect() as conn:
-        rows = conn.execute("SELECT * FROM memory_notes ORDER BY created_at DESC LIMIT ?", (limit,)).fetchall()
+        rows = conn.execute(
+            "SELECT * FROM memory_notes WHERE user_id = ? ORDER BY created_at DESC LIMIT ?", (user_id, limit)
+        ).fetchall()
     return [dict(row) for row in rows]
 
 
-def delete_memory_note(note_id: int) -> None:
+def delete_memory_note(note_id: int, user_id: int = 1) -> None:
     with connect() as conn:
-        conn.execute("DELETE FROM memory_notes WHERE id = ?", (note_id,))
+        conn.execute("DELETE FROM memory_notes WHERE id = ? AND user_id = ?", (note_id, user_id))
 
 
 def add_performance(
     title: str, platform: str, published_date: str, views: int = 0, likes: int = 0,
-    comments: int = 0, shares: int = 0, saves: int = 0, followers_gained: int = 0, notes: str = "",
+    comments: int = 0, shares: int = 0, saves: int = 0, followers_gained: int = 0,
+    notes: str = "", user_id: int = 1,
 ) -> int:
     parsed = date.fromisoformat(published_date)
     values = [views, likes, comments, shares, saves, followers_gained]
@@ -237,28 +282,32 @@ def add_performance(
         raise ValueError("Metrics cannot be negative")
     with connect() as conn:
         cur = conn.execute(
-            "INSERT INTO performance (title, platform, published_date, views, likes, comments, shares, saves, followers_gained, notes, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-            (title.strip() or "Untitled post", platform, parsed.isoformat(), *[int(v) for v in values], notes, _now()),
+            "INSERT INTO performance (user_id, title, platform, published_date, views, likes, comments, shares, saves, followers_gained, notes, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (user_id, title.strip() or "Untitled post", platform, parsed.isoformat(), *[int(v) for v in values], notes, _now()),
         )
         return int(cur.lastrowid)
 
 
-def list_performance(limit: int = 100) -> list[dict[str, Any]]:
+def list_performance(limit: int = 100, user_id: int = 1) -> list[dict[str, Any]]:
     with connect() as conn:
-        rows = conn.execute("SELECT * FROM performance ORDER BY published_date DESC, id DESC LIMIT ?", (limit,)).fetchall()
+        rows = conn.execute(
+            "SELECT * FROM performance WHERE user_id = ? ORDER BY published_date DESC, id DESC LIMIT ?", (user_id, limit)
+        ).fetchall()
     return [dict(row) for row in rows]
 
 
-def performance_summary() -> dict[str, Any]:
+def performance_summary(user_id: int = 1) -> dict[str, Any]:
     with connect() as conn:
         row = conn.execute(
             "SELECT COUNT(*) AS posts, COALESCE(SUM(views),0) AS views, COALESCE(SUM(likes),0) AS likes, "
             "COALESCE(SUM(comments),0) AS comments, COALESCE(SUM(shares),0) AS shares, "
             "COALESCE(SUM(saves),0) AS saves, COALESCE(SUM(followers_gained),0) AS followers_gained "
-            "FROM performance"
+            "FROM performance WHERE user_id = ?",
+            (user_id,),
         ).fetchone()
         best = conn.execute(
-            "SELECT title, platform, views, likes, comments, shares, saves FROM performance ORDER BY views DESC LIMIT 1"
+            "SELECT title, platform, views, likes, comments, shares, saves FROM performance WHERE user_id = ? ORDER BY views DESC LIMIT 1",
+            (user_id,),
         ).fetchone()
     result = dict(row)
     interactions = result["likes"] + result["comments"] + result["shares"] + result["saves"]
@@ -267,20 +316,21 @@ def performance_summary() -> dict[str, Any]:
     return result
 
 
-def dispatch_tool(name: str, args: dict[str, Any]) -> dict[str, Any]:
-    """Execute one allow-listed model tool. All writes are local and transparent."""
+def dispatch_tool(name: str, args: dict[str, Any], user_id: int = 1) -> dict[str, Any]:
+    """Execute one allow-listed model tool scoped to the active user."""
     if name == "get_creator_profile":
-        return {"profile": get_profile()}
+        return {"profile": get_profile(user_id=user_id)}
     if name == "save_content_draft":
         draft_id = save_draft(
             title=str(args.get("title", "Untitled content")),
             platform=str(args.get("platform", "Instagram")),
             content_type=str(args.get("content_type", "Reel")),
             body=str(args.get("body", "")),
+            user_id=user_id,
         )
         return {"saved": True, "draft_id": draft_id}
     if name == "search_content_library":
-        return {"drafts": list_drafts(str(args.get("query", "")), limit=10)}
+        return {"drafts": list_drafts(str(args.get("query", "")), limit=10, user_id=user_id)}
     if name == "add_calendar_entry":
         item_id = add_calendar_item(
             title=str(args.get("title", "Untitled post")),
@@ -288,13 +338,21 @@ def dispatch_tool(name: str, args: dict[str, Any]) -> dict[str, Any]:
             content_type=str(args.get("content_type", "Reel")),
             scheduled_date=str(args["scheduled_date"]),
             notes=str(args.get("notes", "")),
+            user_id=user_id,
         )
         return {"created": True, "calendar_item_id": item_id}
     if name == "get_content_calendar":
-        return {"items": list_calendar(args.get("start_date"), args.get("end_date"), limit=50)}
+        return {"items": list_calendar(args.get("start_date"), args.get("end_date"), limit=50, user_id=user_id)}
     if name == "save_creator_memory":
-        note_id = add_memory_note(str(args.get("note", "")), str(args.get("category", "Creator preference")))
+        note_id = add_memory_note(
+            str(args.get("note", "")),
+            str(args.get("category", "Creator preference")),
+            user_id=user_id,
+        )
         return {"saved": True, "memory_id": note_id}
     if name == "get_performance_summary":
-        return {"summary": performance_summary(), "recent_posts": list_performance(limit=10)}
+        return {
+            "summary": performance_summary(user_id=user_id),
+            "recent_posts": list_performance(limit=10, user_id=user_id),
+        }
     raise ValueError(f"Tool not allowed: {name}")

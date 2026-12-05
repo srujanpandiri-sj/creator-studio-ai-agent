@@ -1,9 +1,10 @@
 # Creator Studio Agent
 
-A local-first AI content workspace built from scratch with Python, Streamlit, SQLite and the OpenAI Responses API.
+A local-first AI content workspace built from scratch with Python, Streamlit, SQLite, Google Gemini (`google-genai`), and the OpenAI Responses API — with per-user login and Web, Desktop, and Mobile support.
 
 ## What it does
 
+- **Individual accounts & login:** Sign up with a unique username, email and/or phone number, and password; log in with username, phone number, or email (like Instagram/Snapchat/Facebook). Each user gets a private workspace.
 - **Content Studio:** generate ideas, Instagram Reel scripts, YouTube plans/scripts, captions with SEO keywords, repurposed content, weekly plans and creative critiques.
 - **Chat Agent:** discuss your strategy and ask the agent to work with your saved creator workspace.
 - **Creator profile:** store your audience, language, pillars, voice, posting goal and brand rules.
@@ -64,9 +65,40 @@ streamlit run app.py
 
 Edit `.env` with your API key before starting the app.
 
-## Configure the model
+## Configure the AI provider & model
 
-The model is configurable in the app sidebar or with `OPENAI_MODEL` in `.env`. The default in this project is `gpt-5.4`; change it to a model available to your API account if needed. The app uses the OpenAI Python SDK's Responses API and a small allow-list of local function tools.
+The app supports both **Google Gemini** (`GEMINI_API_KEY`) and **OpenAI** (`OPENAI_API_KEY`). Select the provider and model in the app sidebar or configure `GEMINI_MODEL` (`gemini-3.5-flash`) / `OPENAI_MODEL` (`gpt-5.4`) in `.env` or Streamlit Secrets.
+
+## Desktop & Mobile versions
+
+### 1. Native Desktop App (macOS / Windows / Linux)
+
+Install desktop window dependencies and launch the desktop window:
+
+```bash
+pip install -r requirements-desktop.txt
+python desktop_app.py
+```
+
+Or use `./run_desktop_mac_linux.sh` (macOS/Linux) or `run_desktop_windows.bat` (Windows). Pass `--mobile-preview` to preview the phone layout inside the desktop window.
+
+### 2. Mobile App (PWA — Install directly on iOS / Android)
+
+The web app includes a PWA manifest (`static/manifest.webmanifest`), app icons, and a mobile-responsive top navigation bar:
+- **iPhone / iPad (Safari):** Open the app URL → tap **Share** → **Add to Home Screen**.
+- **Android (Chrome):** Open the app URL → tap **⋮** → **Install app** / **Add to Home screen**.
+
+### 3. Native Mobile Wrapper (Android APK / iOS IPA via Capacitor)
+
+The `mobile/` folder contains a preconfigured Capacitor wrapper pointing to the live deployment:
+
+```bash
+cd mobile
+npm install
+npx cap add android   # or: npx cap add ios
+npx cap sync
+npx cap open android  # or: npx cap open ios
+```
 
 ## Storage and privacy
 

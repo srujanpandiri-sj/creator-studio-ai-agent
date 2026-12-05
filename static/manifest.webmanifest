@@ -1,0 +1,21 @@
+{
+  "name": "Creator Studio Agent",
+  "short_name": "Creator Studio",
+  "description": "Personal AI content workspace for ideas, scripts, calendar, and analytics.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#141827",
+  "theme_color": "#141827",
+  "icons": [
+    {
+      "src": "/app/static/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/app/static/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

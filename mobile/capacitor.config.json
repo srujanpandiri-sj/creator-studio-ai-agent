@@ -1,0 +1,9 @@
+{
+  "appId": "com.creatorstudio.agent",
+  "appName": "Creator Studio",
+  "webDir": "www",
+  "server": {
+    "url": "https://srujanpandiri-sj-creator-studio-ai-agent-app-1lqzos.streamlit.app",
+    "cleartext": false
+  }
+}

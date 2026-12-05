@@ -190,6 +190,7 @@ def _run_gemini_agent(
     history: list[dict[str, str]],
     use_web_search: bool,
     max_tool_rounds: int,
+    user_id: int = 1,
 ) -> str:
     from google import genai
     from google.genai import errors as genai_errors
@@ -267,7 +268,7 @@ def _run_gemini_agent(
         for call in function_calls:
             try:
                 args = dict(call.args or {})
-                result = dispatch_tool(call.name, args)
+                result = dispatch_tool(call.name, args, user_id=user_id)
                 tool_output = {"ok": True, **result}
             except Exception as exc:
                 tool_output = {"ok": False, "error": str(exc)}
@@ -287,6 +288,7 @@ def _run_openai_agent(
     history: list[dict[str, str]],
     use_web_search: bool,
     max_tool_rounds: int,
+    user_id: int = 1,
 ) -> str:
     client = OpenAI(api_key=api_key)
     tools = list(TOOL_DEFINITIONS)
@@ -322,7 +324,7 @@ def _run_openai_agent(
         for call in function_calls:
             try:
                 args = json.loads(call.arguments or "{}")
-                result = dispatch_tool(call.name, args)
+                result = dispatch_tool(call.name, args, user_id=user_id)
                 tool_output = {"ok": True, **result}
             except Exception as exc:  # Return a safe tool error so the model can recover.
                 tool_output = {"ok": False, "error": str(exc)}
@@ -353,6 +355,7 @@ def run_agent(
     use_web_search: bool = False,
     max_tool_rounds: int = 5,
     provider: str = "auto",
+    user_id: int = 1,
 ) -> str:
     chosen_provider, api_key, chosen_model = resolve_provider(provider=provider, model=model)
     instructions = build_instructions(profile, memories or [])
@@ -365,6 +368,7 @@ def run_agent(
             history=history or [],
             use_web_search=use_web_search,
             max_tool_rounds=max_tool_rounds,
+            user_id=user_id,
         )
     return _run_openai_agent(
         api_key=api_key,
@@ -374,4 +378,5 @@ def run_agent(
         history=history or [],
         use_web_search=use_web_search,
         max_tool_rounds=max_tool_rounds,
+        user_id=user_id,
     )
