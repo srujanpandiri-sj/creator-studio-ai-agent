@@ -4,9 +4,11 @@ import unittest
 from pathlib import Path
 
 from core.database import (
+    _postgres_url,
     add_calendar_item,
     add_memory_note,
     add_performance,
+    database_backend,
     get_profile,
     init_db,
     list_calendar,
@@ -52,6 +54,25 @@ class DatabaseTests(unittest.TestCase):
         summary = performance_summary()
         self.assertEqual(summary["views"], 1000)
         self.assertEqual(summary["engagement_rate_by_views"], 12.0)
+
+    def test_supabase_postgres_url_detection(self):
+        self.assertEqual(database_backend(), "sqlite")
+        saved_db = os.environ.pop("CREATOR_AGENT_DB", None)
+        saved_pg = os.environ.get("SUPABASE_DB_URL")
+        try:
+            os.environ["SUPABASE_DB_URL"] = "postgres://postgres:pw@db.example.supabase.co:5432/postgres"
+            self.assertEqual(database_backend(), "supabase_postgres")
+            self.assertEqual(
+                _postgres_url(),
+                "postgresql://postgres:pw@db.example.supabase.co:5432/postgres?sslmode=require",
+            )
+        finally:
+            if saved_pg is None:
+                os.environ.pop("SUPABASE_DB_URL", None)
+            else:
+                os.environ["SUPABASE_DB_URL"] = saved_pg
+            if saved_db is not None:
+                os.environ["CREATOR_AGENT_DB"] = saved_db
 
 
 if __name__ == "__main__":

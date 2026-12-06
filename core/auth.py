@@ -124,11 +124,10 @@ def register_user(
 
     with connect() as conn:
         _check_uniqueness(conn, username=norm_username, email=norm_email, phone=norm_phone)
-        cur = conn.execute(
+        user_id = conn.insert(
             "INSERT INTO users (username, email, phone, full_name, password_hash, created_at) VALUES (?, ?, ?, ?, ?, ?)",
             (norm_username, norm_email, norm_phone, full_name.strip(), pw_hash, now),
         )
-        user_id = int(cur.lastrowid)
         row = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
 
     personal_profile = DEFAULT_PROFILE.copy()

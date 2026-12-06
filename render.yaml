@@ -9,5 +9,7 @@ services:
         value: 3.12.7
       - key: GEMINI_API_KEY
         sync: false
+      - key: SUPABASE_DB_URL
+        sync: false
       - key: GEMINI_MODEL
         value: gemini-3.5-flash

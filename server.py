@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+from contextlib import asynccontextmanager
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -30,6 +31,7 @@ from core.database import (
     add_calendar_item,
     add_memory_note,
     add_performance,
+    database_backend,
     delete_draft,
     delete_memory_note,
     get_profile,
@@ -50,9 +52,15 @@ STATIC_DIR = BASE_DIR / "static"
 SESSION_COOKIE = "creator_session"
 
 load_dotenv(BASE_DIR / ".env")
-init_db()
 
-app = FastAPI(title="Creator Studio", version="2.0.0")
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    init_db()
+    yield
+
+
+app = FastAPI(title="Creator Studio", version="2.0.0", lifespan=lifespan)
 if STATIC_DIR.exists():
     app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 if WEB_DIR.exists():
@@ -217,7 +225,7 @@ def serve_manifest() -> JSONResponse:
 
 @app.get("/api/health")
 def health() -> dict[str, Any]:
-    return {"ok": True, "provider": _provider_status()}
+    return {"ok": True, "database": database_backend(), "provider": _provider_status()}
 
 
 @app.post("/api/auth/register")
