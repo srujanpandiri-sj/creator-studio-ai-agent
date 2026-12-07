@@ -202,11 +202,21 @@ def _init_postgres(conn: _DBConnection) -> None:
             created_at TEXT NOT NULL
         )
         """,
+        """
+        CREATE TABLE IF NOT EXISTS chat_messages (
+            id SERIAL PRIMARY KEY,
+            user_id INTEGER NOT NULL DEFAULT 1,
+            role TEXT NOT NULL,
+            content TEXT NOT NULL,
+            created_at TEXT NOT NULL
+        )
+        """,
         "CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id)",
         "CREATE INDEX IF NOT EXISTS idx_drafts_user ON drafts(user_id)",
         "CREATE INDEX IF NOT EXISTS idx_calendar_user_date ON calendar_items(user_id, scheduled_date)",
         "CREATE INDEX IF NOT EXISTS idx_memory_user ON memory_notes(user_id)",
         "CREATE INDEX IF NOT EXISTS idx_perf_user_date ON performance(user_id, published_date)",
+        "CREATE INDEX IF NOT EXISTS idx_chat_user_id ON chat_messages(user_id, id)",
     ]
     for stmt in statements:
         conn.execute(stmt)
@@ -280,6 +290,13 @@ def _init_sqlite(conn: _DBConnection) -> None:
             saves INTEGER NOT NULL DEFAULT 0,
             followers_gained INTEGER NOT NULL DEFAULT 0,
             notes TEXT NOT NULL DEFAULT '',
+            created_at TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS chat_messages (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL DEFAULT 1,
+            role TEXT NOT NULL,
+            content TEXT NOT NULL,
             created_at TEXT NOT NULL
         );
         """
@@ -371,6 +388,55 @@ def get_draft(draft_id: int, user_id: int = 1) -> dict[str, Any] | None:
 def delete_draft(draft_id: int, user_id: int = 1) -> None:
     with connect() as conn:
         conn.execute("DELETE FROM drafts WHERE id = ? AND user_id = ?", (draft_id, user_id))
+
+
+def update_draft(
+    draft_id: int,
+    title: str | None = None,
+    platform: str | None = None,
+    content_type: str | None = None,
+    body: str | None = None,
+    status: str | None = None,
+    user_id: int = 1,
+) -> dict[str, Any] | None:
+    existing = get_draft(draft_id, user_id=user_id)
+    if existing is None:
+        return None
+    new_title = title.strip() if (title is not None and title.strip()) else existing["title"]
+    new_platform = platform or existing["platform"]
+    new_type = content_type or existing["content_type"]
+    new_body = body if body is not None else existing["body"]
+    new_status = status or existing["status"]
+    with connect() as conn:
+        conn.execute(
+            "UPDATE drafts SET title = ?, platform = ?, content_type = ?, body = ?, status = ?, updated_at = ? WHERE id = ? AND user_id = ?",
+            (new_title, new_platform, new_type, new_body, new_status, _now(), draft_id, user_id),
+        )
+    return get_draft(draft_id, user_id=user_id)
+
+
+def add_chat_message(role: str, content: str, user_id: int = 1) -> int:
+    if role not in {"user", "assistant"}:
+        raise ValueError("Invalid chat role")
+    with connect() as conn:
+        return conn.insert(
+            "INSERT INTO chat_messages (user_id, role, content, created_at) VALUES (?, ?, ?, ?)",
+            (user_id, role, content, _now()),
+        )
+
+
+def list_chat_messages(limit: int = 100, user_id: int = 1) -> list[dict[str, Any]]:
+    with connect() as conn:
+        rows = conn.execute(
+            "SELECT * FROM (SELECT * FROM chat_messages WHERE user_id = ? ORDER BY id DESC LIMIT ?) sub ORDER BY id ASC",
+            (user_id, limit),
+        ).fetchall()
+    return [dict(row) for row in rows]
+
+
+def clear_chat_messages(user_id: int = 1) -> None:
+    with connect() as conn:
+        conn.execute("DELETE FROM chat_messages WHERE user_id = ?", (user_id,))
 
 
 def add_calendar_item(

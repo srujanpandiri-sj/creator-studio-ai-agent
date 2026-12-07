@@ -1,9 +1,13 @@
 /* Creator Studio Frontend — Apple.com-inspired SPA + Scroll Choreography */
 
+const TOKEN_KEY = "creator_session_token";
+const PAGE_KEY = "creator_active_page";
+
 const state = {
   user: null,
   page: "overview",
   studioOutput: "",
+  studioDraftId: null,
   chatHistory: [],
   libFilter: "All",
   aiProvider: "auto",
@@ -23,13 +27,18 @@ function showToast(msg) {
 }
 
 async function api(path, options = {}) {
+  const token = localStorage.getItem(TOKEN_KEY) || "";
+  const authHeader = token ? { Authorization: `Bearer ${token}` } : {};
   const res = await fetch(path, {
     credentials: "include",
-    headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+    headers: { "Content-Type": "application/json", ...authHeader, ...(options.headers || {}) },
     ...options,
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
+    if (res.status === 401 && path !== "/api/auth/login") {
+      localStorage.removeItem(TOKEN_KEY);
+    }
     throw new Error(data.detail || `Request failed (${res.status})`);
   }
   return data;
@@ -183,7 +192,9 @@ function applyAuthState(user, providerStatus = null) {
     $("#appleNav").classList.remove("over-dark");
     $("#navUsernamePill").textContent = `@${user.username}`;
     closeAuthModal();
-    navigateWorkspace("overview");
+    const savedPage = localStorage.getItem(PAGE_KEY) || "overview";
+    const validPages = new Set(["overview", "studio", "chat", "library", "calendar", "performance", "profile"]);
+    navigateWorkspace(validPages.has(savedPage) ? savedPage : "overview");
   } else {
     $("#appleNav").classList.add("over-dark");
   }
@@ -211,8 +222,12 @@ function renderMobileDrawer() {
 async function handleLogout() {
   $("#mobileDrawer").classList.add("hidden");
   await api("/api/auth/logout", { method: "POST" }).catch(() => {});
+  localStorage.removeItem(TOKEN_KEY);
+  localStorage.removeItem(PAGE_KEY);
   state.chatHistory = [];
   state.studioOutput = "";
+  state.studioDraftId = null;
+  $("#studioResultWrap").classList.add("hidden");
   applyAuthState(null);
   showToast("Signed out.");
 }
@@ -220,16 +235,43 @@ async function handleLogout() {
 /* --- Workspace Navigation & Loaders --- */
 function navigateWorkspace(page) {
   state.page = page;
+  localStorage.setItem(PAGE_KEY, page);
   $$(".ws-page").forEach((el) => el.classList.toggle("active", el.id === `page-${page}`));
   $$(".ws-nav-btn").forEach((btn) => btn.classList.toggle("active", btn.dataset.page === page));
   window.scrollTo({ top: 0, behavior: "smooth" });
 
   if (page === "overview") loadOverview();
+  if (page === "studio") loadLatestStudioDraft();
   if (page === "library") loadLibrary();
   if (page === "calendar") loadCalendar();
   if (page === "performance") loadPerformance();
   if (page === "profile") loadProfile();
-  if (page === "chat") renderChatMessages();
+  if (page === "chat") loadChatHistory();
+}
+
+function showStudioDraft(draft) {
+  if (!draft) return;
+  state.studioDraftId = draft.id;
+  state.studioOutput = draft.body || "";
+  $("#stOutputBody").textContent = state.studioOutput;
+  $("#stSaveTitle").value = draft.title || "Untitled draft";
+  $("#stPlatform").value = draft.platform || "Instagram";
+  $("#stType").value = draft.content_type || "Reel";
+  const words = state.studioOutput.split(/\s+/).filter(Boolean).length;
+  $("#stWordMeta").textContent = `${words} words · ~${Math.max(10, Math.round(words / 2.3))}s spoken · Saved in Library (#${draft.id})`;
+  $("#studioResultWrap").classList.remove("hidden");
+}
+
+async function loadLatestStudioDraft() {
+  if (state.studioOutput) return;
+  try {
+    const data = await api("/api/drafts");
+    if (data.drafts && data.drafts.length) {
+      showStudioDraft(data.drafts[0]);
+    }
+  } catch {
+    // Ignore silently
+  }
 }
 
 async function loadOverview() {
@@ -269,23 +311,38 @@ async function loadLibrary() {
   const data = await api(`/api/drafts?query=${query}&platform=${plat}`);
   const el = $("#libraryList");
   if (!data.drafts.length) {
-    el.innerHTML = `<div class="apple-panel"><p class="muted">No matching drafts yet. Generate content in Studio and click Save Draft.</p></div>`;
+    el.innerHTML = `<div class="apple-panel"><p class="muted">No matching drafts yet. Generate content in Studio and it auto-saves here.</p></div>`;
     return;
   }
   el.innerHTML = data.drafts
     .map((d) => `
-      <div class="item-card">
-        <div style="flex:1;min-width:220px;">
-          <h4>${escapeHtml(d.title)} <span class="badge">${escapeHtml(d.platform)} · ${escapeHtml(d.content_type)}</span></h4>
-          <div class="item-meta">Created ${escapeHtml(d.created_at)} · ${escapeHtml(d.body.slice(0, 110))}…</div>
+      <div class="item-card" style="flex-direction:column;align-items:stretch;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div style="flex:1;min-width:220px;">
+            <h4>${escapeHtml(d.title)} <span class="badge">${escapeHtml(d.platform)} · ${escapeHtml(d.content_type)}</span></h4>
+            <div class="item-meta">Saved ${escapeHtml(d.created_at)} · ${escapeHtml(d.body.slice(0, 110))}…</div>
+          </div>
+          <div class="result-actions">
+            <button type="button" class="pill-btn secondary sm" onclick="toggleDraftBody(${d.id})">View</button>
+            <button type="button" class="pill-btn secondary sm" onclick='copyText(${JSON.stringify(d.body)})'>Copy</button>
+            <button type="button" class="pill-btn secondary sm" onclick='exportText(${JSON.stringify(d.body)}, "draft_${d.id}.md")'>Export .md</button>
+            <button type="button" class="pill-btn secondary sm" onclick="removeDraft(${d.id})">Delete</button>
+          </div>
         </div>
-        <div class="result-actions">
-          <button type="button" class="pill-btn secondary sm" onclick='exportText(${JSON.stringify(d.body)}, "draft_${d.id}.md")'>Export .md</button>
-          <button type="button" class="pill-btn secondary sm" onclick="removeDraft(${d.id})">Delete</button>
-        </div>
+        <div id="draftBody-${d.id}" class="markdown-body hidden" style="margin-top:8px;">${escapeHtml(d.body)}</div>
       </div>`)
     .join("");
 }
+
+window.toggleDraftBody = (id) => {
+  const box = document.getElementById(`draftBody-${id}`);
+  if (box) box.classList.toggle("hidden");
+};
+
+window.copyText = (content) => {
+  navigator.clipboard.writeText(content);
+  showToast("Copied to clipboard");
+};
 
 window.removeDraft = async (id) => {
   await api(`/api/drafts/${id}`, { method: "DELETE" });
@@ -416,6 +473,16 @@ window.deleteMemory = async (id) => {
 };
 
 /* --- Chat --- */
+async function loadChatHistory() {
+  try {
+    const res = await api("/api/chat");
+    state.chatHistory = (res.messages || []).map((m) => ({ role: m.role, content: m.content }));
+  } catch {
+    // Keep existing state on transient error
+  }
+  renderChatMessages();
+}
+
 function renderChatMessages() {
   const box = $("#chatMessages");
   $("#chatStarters").classList.toggle("hidden", state.chatHistory.length > 0);
@@ -449,7 +516,11 @@ async function sendChat(prompt) {
         model: state.aiModel || null,
       }),
     });
-    state.chatHistory.push({ role: "assistant", content: res.reply });
+    if (res.messages && res.messages.length) {
+      state.chatHistory = res.messages.map((m) => ({ role: m.role, content: m.content }));
+    } else {
+      state.chatHistory.push({ role: "assistant", content: res.reply });
+    }
   } catch (err) {
     state.chatHistory.push({ role: "assistant", content: `Error: ${err.message}` });
   }
@@ -492,6 +563,7 @@ function bindEvents() {
           password: $("#loginPassword").value,
         }),
       });
+      if (res.token) localStorage.setItem(TOKEN_KEY, res.token);
       applyAuthState(res.user);
       showToast(`Welcome back, @${res.user.username}`);
     } catch (err) {
@@ -521,6 +593,7 @@ function bindEvents() {
           password: pw,
         }),
       });
+      if (res.token) localStorage.setItem(TOKEN_KEY, res.token);
       applyAuthState(res.user);
       showToast(`Creator ID created: @${res.user.username}`);
     } catch (err) {
@@ -570,12 +643,30 @@ function bindEvents() {
           model: state.aiModel || null,
         }),
       });
-      state.studioOutput = res.output;
-      $("#stOutputBody").textContent = res.output;
-      $("#stSaveTitle").value = $("#stTopic").value.trim().slice(0, 75) || "Untitled draft";
-      const words = res.output.split(/\s+/).filter(Boolean).length;
-      $("#stWordMeta").textContent = `${words} words · ~${Math.max(10, Math.round(words / 2.3))}s spoken`;
-      $("#studioResultWrap").classList.remove("hidden");
+      const res = await api("/api/studio/generate", {
+        method: "POST",
+        body: JSON.stringify({
+          task: $("#stTask").value,
+          platform: $("#stPlatform").value,
+          content_type: $("#stType").value,
+          topic: $("#stTopic").value,
+          language: $("#stLanguage").value,
+          duration: $("#stDuration").value,
+          tone: $("#stTone").value,
+          extra: $("#stExtra").value,
+          use_web: $("#stWeb").checked,
+          provider: state.aiProvider,
+          model: state.aiModel || null,
+        }),
+      });
+      showStudioDraft({
+        id: res.draft?.id,
+        title: res.draft?.title || $("#stTopic").value.trim().slice(0, 75),
+        platform: res.draft?.platform || $("#stPlatform").value,
+        content_type: res.draft?.content_type || $("#stType").value,
+        body: res.output,
+      });
+      showToast(`Generated & auto-saved to Library (#${res.draft?.id})`);
     } catch (err) {
       showToast(err.message);
     } finally {
@@ -590,16 +681,30 @@ function bindEvents() {
   };
   $("#stExportBtn").onclick = () => exportText(state.studioOutput, "creator_draft.md");
   $("#stSaveBtn").onclick = async () => {
-    const res = await api("/api/drafts", {
-      method: "POST",
-      body: JSON.stringify({
-        title: $("#stSaveTitle").value,
-        platform: $("#stPlatform").value,
-        content_type: $("#stType").value,
-        body: state.studioOutput,
-      }),
-    });
-    showToast(`Saved as draft #${res.id}`);
+    if (state.studioDraftId) {
+      const res = await api(`/api/drafts/${state.studioDraftId}`, {
+        method: "PATCH",
+        body: JSON.stringify({
+          title: $("#stSaveTitle").value,
+          platform: $("#stPlatform").value,
+          content_type: $("#stType").value,
+        }),
+      });
+      showStudioDraft(res.draft);
+      showToast(`Updated draft #${res.draft.id}`);
+    } else {
+      const res = await api("/api/drafts", {
+        method: "POST",
+        body: JSON.stringify({
+          title: $("#stSaveTitle").value,
+          platform: $("#stPlatform").value,
+          content_type: $("#stType").value,
+          body: state.studioOutput,
+        }),
+      });
+      state.studioDraftId = res.id;
+      showToast(`Saved as draft #${res.id}`);
+    }
   };
   $("#stScheduleBtn").onclick = async () => {
     const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
@@ -623,7 +728,12 @@ function bindEvents() {
     $("#chatInput").value = "";
     sendChat(val);
   };
-  $("#chatClearBtn").onclick = () => { state.chatHistory = []; renderChatMessages(); };
+  $("#chatClearBtn").onclick = async () => {
+    await api("/api/chat", { method: "DELETE" }).catch(() => {});
+    state.chatHistory = [];
+    renderChatMessages();
+    showToast("Chat cleared");
+  };
   $$(".chat-starter").forEach((b) => (b.onclick = () => sendChat(b.dataset.prompt)));
 
   // Library

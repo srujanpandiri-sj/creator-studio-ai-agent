@@ -2,6 +2,7 @@ import os
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
@@ -72,6 +73,43 @@ class ApiIntegrationTests(unittest.TestCase):
         )
         self.assertEqual(reg_b.status_code, 200)
         self.assertEqual(len(client_b.get("/api/drafts").json()["drafts"]), 0)
+
+    def test_studio_autosave_and_chat_persistence_with_bearer(self):
+        reg = self.client.post(
+            "/api/auth/register",
+            json={"username": "persist_user", "password": "Password123", "email": "persist@example.com"},
+        )
+        self.assertEqual(reg.status_code, 200)
+        token = reg.json()["token"]
+        bearer_client = TestClient(app, headers={"Authorization": f"Bearer {token}"})
+
+        with patch("server.run_agent", return_value="# Morning Discipline Hook\n\nStop snoozing."):
+            gen = bearer_client.post(
+                "/api/studio/generate",
+                json={"task": "Write an Instagram Reel script", "platform": "Instagram", "content_type": "Reel", "topic": "Discipline"},
+            )
+        self.assertEqual(gen.status_code, 200)
+        draft_info = gen.json()["draft"]
+        self.assertEqual(draft_info["title"], "Morning Discipline Hook")
+
+        drafts = bearer_client.get("/api/drafts").json()["drafts"]
+        self.assertEqual(len(drafts), 1)
+        self.assertEqual(drafts[0]["id"], draft_info["id"])
+
+        upd = bearer_client.patch(f"/api/drafts/{draft_info['id']}", json={"title": "Renamed Hook"})
+        self.assertEqual(upd.status_code, 200)
+        self.assertEqual(upd.json()["draft"]["title"], "Renamed Hook")
+
+        with patch("server.run_agent", return_value="Here are 3 Reel hooks."):
+            chat_res = bearer_client.post("/api/chat", json={"prompt": "Give me 3 hooks"})
+        self.assertEqual(chat_res.status_code, 200)
+
+        history = bearer_client.get("/api/chat").json()["messages"]
+        self.assertEqual([m["role"] for m in history], ["user", "assistant"])
+        self.assertEqual(history[1]["content"], "Here are 3 Reel hooks.")
+
+        self.assertEqual(bearer_client.delete("/api/chat").status_code, 200)
+        self.assertEqual(bearer_client.get("/api/chat").json()["messages"], [])
 
 
 if __name__ == "__main__":

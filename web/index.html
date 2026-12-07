@@ -394,7 +394,7 @@
               <button type="button" class="pill-btn secondary sm" id="stCopyBtn">Copy</button>
               <button type="button" class="pill-btn secondary sm" id="stExportBtn">Export .md</button>
               <button type="button" class="pill-btn secondary sm" id="stScheduleBtn">Schedule Tomorrow</button>
-              <button type="button" class="pill-btn primary sm" id="stSaveBtn">Save Draft</button>
+              <button type="button" class="pill-btn primary sm" id="stSaveBtn">Update Draft</button>
             </div>
           </div>
           <input type="text" id="stSaveTitle" class="title-edit" placeholder="Draft title" />
@@ -628,32 +628,32 @@
         <button type="button" class="seg-pill" id="tabSignupBtn">Create Account</button>
       </div>
 
-      <form id="loginForm" class="auth-form">
+      <form id="loginForm" class="auth-form" method="post">
         <label>Username, phone number, or email
-          <input type="text" id="loginIdentifier" placeholder="srujan.creates, +447700900123, or name@example.com" required />
+          <input type="text" id="loginIdentifier" name="username" autocomplete="username" placeholder="srujan.creates, +447700900123, or name@example.com" required />
         </label>
         <label>Password
-          <input type="password" id="loginPassword" placeholder="Enter your password" required />
+          <input type="password" id="loginPassword" name="password" autocomplete="current-password" placeholder="Enter your password" required />
         </label>
         <div class="auth-error hidden" id="loginError"></div>
         <button type="submit" class="pill-btn primary lg full" id="loginSubmitBtn">Continue</button>
       </form>
 
-      <form id="signupForm" class="auth-form hidden">
+      <form id="signupForm" class="auth-form hidden" method="post">
         <label>Full name (optional)
-          <input type="text" id="regName" placeholder="Srujan Pandiri" />
+          <input type="text" id="regName" name="name" autocomplete="name" placeholder="Srujan Pandiri" />
         </label>
         <label>Username
-          <input type="text" id="regUsername" placeholder="srujan.creates" required />
+          <input type="text" id="regUsername" name="username" autocomplete="username" placeholder="srujan.creates" required />
         </label>
         <div class="form-grid-2">
-          <label>Email <input type="email" id="regEmail" placeholder="name@example.com" /></label>
-          <label>Phone number <input type="text" id="regPhone" placeholder="+447700900123" /></label>
+          <label>Email <input type="email" id="regEmail" name="email" autocomplete="email" placeholder="name@example.com" /></label>
+          <label>Phone number <input type="text" id="regPhone" name="tel" autocomplete="tel" placeholder="+447700900123" /></label>
         </div>
         <p class="muted tiny">Provide an email address, a phone number, or both.</p>
         <div class="form-grid-2">
-          <label>Password <input type="password" id="regPassword" placeholder="8+ chars, letter & number" required /></label>
-          <label>Confirm <input type="password" id="regConfirm" placeholder="Repeat password" required /></label>
+          <label>Password <input type="password" id="regPassword" name="new-password" autocomplete="new-password" placeholder="8+ chars, letter & number" required /></label>
+          <label>Confirm <input type="password" id="regConfirm" name="confirm-password" autocomplete="new-password" placeholder="Repeat password" required /></label>
         </div>
         <div class="auth-error hidden" id="signupError"></div>
         <button type="submit" class="pill-btn primary lg full" id="signupSubmitBtn">Create Creator ID</button>

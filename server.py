@@ -29,20 +29,24 @@ from core.auth import (
 )
 from core.database import (
     add_calendar_item,
+    add_chat_message,
     add_memory_note,
     add_performance,
+    clear_chat_messages,
     database_backend,
     delete_draft,
     delete_memory_note,
     get_profile,
     init_db,
     list_calendar,
+    list_chat_messages,
     list_drafts,
     list_memory_notes,
     list_performance,
     performance_summary,
     save_draft,
     update_calendar_status,
+    update_draft,
     update_profile,
 )
 
@@ -111,6 +115,13 @@ class DraftBody(BaseModel):
     content_type: str = "Reel"
     body: str
     status: str = "Draft"
+
+
+class DraftUpdateBody(BaseModel):
+    title: str | None = None
+    platform: str | None = None
+    content_type: str | None = None
+    status: str | None = None
 
 
 class CalendarBody(BaseModel):
@@ -297,6 +308,7 @@ def api_overview(user: dict[str, Any] = Depends(require_user)) -> dict[str, Any]
         "drafts_count": len(drafts),
         "scheduled_count": len(upcoming),
         "upcoming": upcoming[:6],
+        "latest_draft": drafts[0] if drafts else None,
         "performance": performance_summary(user_id=uid),
         "provider": _provider_status(),
     }
@@ -352,6 +364,21 @@ def api_save_draft(body: DraftBody, user: dict[str, Any] = Depends(require_user)
         user_id=user["id"],
     )
     return {"id": draft_id}
+
+
+@app.patch("/api/drafts/{draft_id}")
+def api_update_draft(draft_id: int, body: DraftUpdateBody, user: dict[str, Any] = Depends(require_user)) -> dict[str, Any]:
+    updated = update_draft(
+        draft_id=draft_id,
+        title=body.title,
+        platform=body.platform,
+        content_type=body.content_type,
+        status=body.status,
+        user_id=user["id"],
+    )
+    if updated is None:
+        raise HTTPException(status_code=404, detail="Draft not found.")
+    return {"draft": updated}
 
 
 @app.delete("/api/drafts/{draft_id}")
@@ -427,6 +454,16 @@ def api_add_performance(body: PerformanceBody, user: dict[str, Any] = Depends(re
     return {"id": row_id}
 
 
+def _extract_draft_title(output: str, fallback: str) -> str:
+    for line in output.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("#"):
+            cleaned = stripped.lstrip("#").strip(" *:")
+            if cleaned:
+                return cleaned[:90]
+    return fallback.strip()[:75] or "Generated draft"
+
+
 @app.post("/api/studio/generate")
 def api_studio_generate(body: StudioGenerateBody, user: dict[str, Any] = Depends(require_user)) -> dict[str, Any]:
     if not body.topic.strip():
@@ -454,9 +491,37 @@ Use my saved creator profile and memories. Make the result ready to use, not jus
             provider=body.provider,
             user_id=uid,
         )
-        return {"output": output}
+        draft_title = _extract_draft_title(output, body.topic)
+        draft_id = save_draft(
+            title=draft_title,
+            platform=body.platform,
+            content_type=body.content_type,
+            body=output,
+            status="Draft",
+            user_id=uid,
+        )
+        return {
+            "output": output,
+            "draft": {
+                "id": draft_id,
+                "title": draft_title,
+                "platform": body.platform,
+                "content_type": body.content_type,
+            },
+        }
     except Exception as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.get("/api/chat")
+def api_get_chat(user: dict[str, Any] = Depends(require_user)) -> dict[str, Any]:
+    return {"messages": list_chat_messages(limit=100, user_id=user["id"])}
+
+
+@app.delete("/api/chat")
+def api_clear_chat(user: dict[str, Any] = Depends(require_user)) -> dict[str, Any]:
+    clear_chat_messages(user_id=user["id"])
+    return {"ok": True}
 
 
 @app.post("/api/chat")
@@ -464,17 +529,23 @@ def api_chat(body: ChatBody, user: dict[str, Any] = Depends(require_user)) -> di
     if not body.prompt.strip():
         raise HTTPException(status_code=400, detail="Message cannot be empty.")
     uid = user["id"]
+    history = body.history or [
+        {"role": m["role"], "content": m["content"]}
+        for m in list_chat_messages(limit=24, user_id=uid)
+    ]
     try:
         reply = run_agent(
             user_input=body.prompt,
             profile=get_profile(user_id=uid),
             memories=list_memory_notes(limit=30, user_id=uid),
-            history=body.history,
+            history=history,
             model=body.model,
             use_web_search=body.use_web,
             provider=body.provider,
             user_id=uid,
         )
-        return {"reply": reply}
+        add_chat_message("user", body.prompt.strip(), user_id=uid)
+        add_chat_message("assistant", reply, user_id=uid)
+        return {"reply": reply, "messages": list_chat_messages(limit=100, user_id=uid)}
     except Exception as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
