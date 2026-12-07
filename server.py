@@ -65,6 +65,15 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(title="Creator Studio", version="2.0.0", lifespan=lifespan)
+
+
+@app.middleware("http")
+async def _no_stale_frontend_cache(request, call_next):
+    response = await call_next(request)
+    path = request.url.path
+    if path == "/" or path.startswith("/web/") or path == "/manifest.webmanifest":
+        response.headers["Cache-Control"] = "no-cache, must-revalidate"
+    return response
 if STATIC_DIR.exists():
     app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 if WEB_DIR.exists():

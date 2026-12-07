@@ -863,6 +863,9 @@ function bindEvents() {
 
 /* --- Boot --- */
 (async function init() {
+  if (localStorage.getItem(TOKEN_KEY)) {
+    $("#landingView").classList.add("hidden");
+  }
   bindEvents();
   initScrollChoreography();
   startAurora("heroAurora");
