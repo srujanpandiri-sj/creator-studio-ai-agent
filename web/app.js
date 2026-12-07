@@ -359,8 +359,8 @@ async function loadLibrary() {
           </div>
           <div class="result-actions">
             <button type="button" class="pill-btn secondary sm" onclick="toggleDraftBody(${d.id})">View</button>
-            <button type="button" class="pill-btn secondary sm" onclick='copyText(${JSON.stringify(d.body)})'>Copy</button>
-            <button type="button" class="pill-btn secondary sm" onclick='exportText(${JSON.stringify(d.body)}, "draft_${d.id}.md")'>Export .md</button>
+            <button type="button" class="pill-btn secondary sm" onclick="copyDraftBody(${d.id})">Copy</button>
+            <button type="button" class="pill-btn secondary sm" onclick="exportDraftBody(${d.id})">Export .md</button>
             <button type="button" class="pill-btn secondary sm" onclick="removeDraft(${d.id})">Delete</button>
           </div>
         </div>
@@ -374,9 +374,17 @@ window.toggleDraftBody = (id) => {
   if (box) box.classList.toggle("hidden");
 };
 
-window.copyText = (content) => {
-  navigator.clipboard.writeText(content);
+window.copyDraftBody = (id) => {
+  const box = document.getElementById(`draftBody-${id}`);
+  if (!box) return;
+  navigator.clipboard.writeText(box.textContent || "");
   showToast("Copied to clipboard");
+};
+
+window.exportDraftBody = (id) => {
+  const box = document.getElementById(`draftBody-${id}`);
+  if (!box) return;
+  exportText(box.textContent || "", `draft_${id}.md`);
 };
 
 window.removeDraft = async (id) => {
