@@ -91,6 +91,12 @@ class ApiIntegrationTests(unittest.TestCase):
         self.assertEqual(gen.status_code, 200)
         draft_info = gen.json()["draft"]
         self.assertEqual(draft_info["title"], "Morning Discipline Hook")
+        self.assertEqual(len(gen.json()["agent_trace"]), 4)
+        self.assertEqual(gen.json()["review"]["decision"], "AUTO_SAVE_LIBRARY")
+
+        ml_res = bearer_client.get("/api/ml/metrics")
+        self.assertEqual(ml_res.status_code, 200)
+        self.assertEqual(ml_res.json()["dataset"]["split_counts"]["train"], 175)
 
         drafts = bearer_client.get("/api/drafts").json()["drafts"]
         self.assertEqual(len(drafts), 1)

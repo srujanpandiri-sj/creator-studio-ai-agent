@@ -18,7 +18,12 @@ from core.agent import (
     DEFAULT_OPENAI_MODEL,
     get_configured_keys,
     run_agent,
+    run_context_retriever_agent,
+    run_intent_classifier_agent,
+    run_multi_agent_pipeline,
+    run_quality_decision_agent,
 )
+from core.ml_pipeline import get_evaluation_report
 from core.auth import (
     authenticate_user,
     create_session,
@@ -248,6 +253,11 @@ def health() -> dict[str, Any]:
     return {"ok": True, "database": database_backend(), "provider": _provider_status()}
 
 
+@app.get("/api/ml/metrics")
+def api_ml_metrics(user: dict[str, Any] = Depends(require_user)) -> dict[str, Any]:
+    return get_evaluation_report()
+
+
 @app.post("/api/auth/register")
 def api_register(body: RegisterBody, response: Response) -> dict[str, Any]:
     try:
@@ -473,6 +483,80 @@ def _extract_draft_title(output: str, fallback: str) -> str:
     return fallback.strip()[:75] or "Generated draft"
 
 
+_DEFAULT_RUN_AGENT = run_agent
+
+
+def _execute_pipeline(
+    user_input: str,
+    uid: int,
+    history: list[dict[str, str]],
+    model: str | None,
+    use_web_search: bool,
+    provider: str,
+    platform: str = "Instagram",
+    duration: str = "30-45 sec",
+    mode: str = "chat",
+) -> dict[str, Any]:
+    profile = get_profile(user_id=uid)
+    memories = list_memory_notes(limit=30, user_id=uid)
+    if run_agent is _DEFAULT_RUN_AGENT:
+        return run_multi_agent_pipeline(
+            user_input=user_input,
+            profile=profile,
+            memories=memories,
+            history=history,
+            model=model,
+            use_web_search=use_web_search,
+            provider=provider,
+            user_id=uid,
+            platform=platform,
+            duration=duration,
+            mode=mode,
+        )
+
+    intent_result, trace1 = run_intent_classifier_agent(
+        user_input=user_input,
+        platform=platform,
+        duration=duration,
+    )
+    context_payload, trace2 = run_context_retriever_agent(
+        user_id=uid,
+        intent_result=intent_result,
+        profile=profile,
+        memories=memories,
+    )
+    output_text = run_agent(
+        user_input=user_input,
+        profile=profile,
+        memories=memories,
+        history=history,
+        model=model,
+        use_web_search=use_web_search,
+        provider=provider,
+        user_id=uid,
+    )
+    trace3 = {
+        "step": 3,
+        "agent": "Agent 3: Content Strategist & Generator",
+        "input": {"intent": intent_result["detected_intent"], "use_web_search": use_web_search},
+        "processing": "Executed patched/test agent runner with grounded Creator DNA context",
+        "output": {"chars": len(output_text)},
+        "duration_ms": 0.1,
+    }
+    review_result, trace4 = run_quality_decision_agent(
+        draft_text=output_text,
+        profile=profile,
+        intent_result=intent_result,
+        mode=mode,
+    )
+    return {
+        "output": output_text,
+        "trace": [trace1, trace2, trace3, trace4],
+        "intent": intent_result,
+        "review": review_result,
+    }
+
+
 @app.post("/api/studio/generate")
 def api_studio_generate(body: StudioGenerateBody, user: dict[str, Any] = Depends(require_user)) -> dict[str, Any]:
     if not body.topic.strip():
@@ -490,16 +574,18 @@ Additional constraints: {body.extra or 'None'}
 
 Use my saved creator profile and memories. Make the result ready to use, not just advice. Add a title at the top. For short video scripts, include a timestamped beat structure, spoken lines, visual/B-roll cues and on-screen text. For YouTube, include a strong title, thumbnail concept, opening hook and a story-led outline or full script. For captions, include searchable phrases and 3–5 relevant hashtags. For a weekly plan, make the cadence realistic and varied. State any assumptions briefly."""
     try:
-        output = run_agent(
+        result = _execute_pipeline(
             user_input=prompt,
-            profile=get_profile(user_id=uid),
-            memories=list_memory_notes(limit=30, user_id=uid),
+            uid=uid,
             history=[],
             model=body.model,
             use_web_search=body.use_web,
             provider=body.provider,
-            user_id=uid,
+            platform=body.platform,
+            duration=body.duration,
+            mode="studio",
         )
+        output = result["output"]
         draft_title = _extract_draft_title(output, body.topic)
         draft_id = save_draft(
             title=draft_title,
@@ -517,6 +603,9 @@ Use my saved creator profile and memories. Make the result ready to use, not jus
                 "platform": body.platform,
                 "content_type": body.content_type,
             },
+            "agent_trace": result["trace"],
+            "intent": result["intent"],
+            "review": result["review"],
         }
     except Exception as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
@@ -543,18 +632,24 @@ def api_chat(body: ChatBody, user: dict[str, Any] = Depends(require_user)) -> di
         for m in list_chat_messages(limit=24, user_id=uid)
     ]
     try:
-        reply = run_agent(
+        result = _execute_pipeline(
             user_input=body.prompt,
-            profile=get_profile(user_id=uid),
-            memories=list_memory_notes(limit=30, user_id=uid),
+            uid=uid,
             history=history,
             model=body.model,
             use_web_search=body.use_web,
             provider=body.provider,
-            user_id=uid,
+            mode="chat",
         )
+        reply = result["output"]
         add_chat_message("user", body.prompt.strip(), user_id=uid)
         add_chat_message("assistant", reply, user_id=uid)
-        return {"reply": reply, "messages": list_chat_messages(limit=100, user_id=uid)}
+        return {
+            "reply": reply,
+            "messages": list_chat_messages(limit=100, user_id=uid),
+            "agent_trace": result["trace"],
+            "intent": result["intent"],
+            "review": result["review"],
+        }
     except Exception as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc

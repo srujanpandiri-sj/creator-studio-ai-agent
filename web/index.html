@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="theme-color" content="#F5F5F7" />
-  <link rel="stylesheet" href="/web/styles.css?v=20261207" />
+  <link rel="stylesheet" href="/web/styles.css?v=20261207b" />
 </head>
 <body>
   <!-- Global Apple Sticky Nav -->
@@ -399,6 +399,7 @@
           </div>
           <input type="text" id="stSaveTitle" class="title-edit" placeholder="Draft title" />
           <div id="stOutputBody" class="markdown-body"></div>
+          <div id="stAgentTraceWrap" class="agent-trace-wrap hidden" style="margin-top:1rem;"></div>
         </div>
       </section>
 
@@ -419,6 +420,11 @@
         </div>
 
         <div id="chatMessages" class="chat-stream"></div>
+
+        <details id="chatAgentTraceWrap" class="agent-trace-details hidden">
+          <summary>4-Agent Pipeline Execution Trace</summary>
+          <div id="chatAgentTrace" class="agent-trace-wrap"></div>
+        </details>
 
         <form id="chatForm" class="chat-composer">
           <label class="checkbox-label compact"><input type="checkbox" id="chatWeb" /> Web</label>
@@ -525,6 +531,8 @@
         </form>
 
         <div id="perfTableWrap" class="apple-panel" style="margin-top:1rem;"></div>
+
+        <div id="mlMetricsWrap" class="apple-panel" style="margin-top:1rem;"></div>
       </section>
 
       <!-- PROFILE & SETTINGS -->
@@ -664,6 +672,6 @@
   <!-- TOAST -->
   <div class="toast hidden" id="toast"></div>
 
-  <script src="/web/app.js?v=20261207"></script>
+  <script src="/web/app.js?v=20261207b"></script>
 </body>
 </html>

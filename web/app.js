@@ -249,7 +249,41 @@ function navigateWorkspace(page) {
   if (page === "chat") loadChatHistory();
 }
 
-function showStudioDraft(draft) {
+function renderAgentTrace(containerEl, trace, review = null) {
+  if (!containerEl) return;
+  if (!trace || !trace.length) {
+    containerEl.innerHTML = "";
+    containerEl.classList.add("hidden");
+    return;
+  }
+  const scoreBadge = review
+    ? `<span class="badge">Score ${review.quality_score}/100 · ${escapeHtml(review.decision)}</span>`
+    : "";
+  containerEl.innerHTML = `
+    <div class="agent-trace-head">
+      <h4>4-Agent Pipeline Trace (Classifier → Retriever → Strategist → Reviewer)</h4>
+      ${scoreBadge}
+    </div>
+    <div class="agent-trace-grid">
+      ${trace
+        .map((step) => `
+          <div class="agent-trace-step">
+            <div class="trace-head">
+              <span>${escapeHtml(step.agent)}</span>
+              <span class="badge">${step.duration_ms} ms</span>
+            </div>
+            <div class="trace-io">
+              <div><strong>Input:</strong> ${escapeHtml(JSON.stringify(step.input))}</div>
+              <div><strong>Process:</strong> ${escapeHtml(step.processing)}</div>
+              <div><strong>Output:</strong> ${escapeHtml(JSON.stringify(step.output))}</div>
+            </div>
+          </div>`)
+        .join("")}
+    </div>`;
+  containerEl.classList.remove("hidden");
+}
+
+function showStudioDraft(draft, trace = null, review = null) {
   if (!draft) return;
   state.studioDraftId = draft.id;
   state.studioOutput = draft.body || "";
@@ -259,6 +293,7 @@ function showStudioDraft(draft) {
   $("#stType").value = draft.content_type || "Reel";
   const words = state.studioOutput.split(/\s+/).filter(Boolean).length;
   $("#stWordMeta").textContent = `${words} words · ~${Math.max(10, Math.round(words / 2.3))}s spoken · Saved in Library (#${draft.id})`;
+  renderAgentTrace($("#stAgentTraceWrap"), trace, review);
   $("#studioResultWrap").classList.remove("hidden");
 }
 
@@ -424,6 +459,32 @@ async function loadPerformance() {
       .map((r) => `<tr><td>${escapeHtml(r.published_date)}</td><td>${escapeHtml(r.title)}</td><td>${escapeHtml(r.platform)}</td><td>${r.views}</td><td>${r.likes}</td><td>${r.saves}</td><td>${r.followers_gained}</td></tr>`)
       .join("")}</tbody></table>`;
   }
+
+  try {
+    const ml = await api("/api/ml/metrics");
+    const cv = ml.classification_metrics.validation;
+    const ct = ml.classification_metrics.test;
+    const rv = ml.regression_metrics.validation;
+    const rt = ml.regression_metrics.test;
+    $("#mlMetricsWrap").innerHTML = `
+      <div class="result-head">
+        <div>
+          <h3>NLP Preprocessing &amp; ML Model Evaluation (${escapeHtml(ml.dataset.split_ratio)})</h3>
+          <span class="muted">${ml.dataset.total_samples} samples (${ml.dataset.split_counts.train} train / ${ml.dataset.split_counts.validation} val / ${ml.dataset.split_counts.test} test) · ${escapeHtml(ml.preprocessing.vectorization)}</span>
+        </div>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>Model Task</th><th>Split</th><th>Accuracy / MAE</th><th>Precision / RMSE</th><th>Recall / R²</th><th>F1</th><th>ROC-AUC</th></tr></thead>
+        <tbody>
+          <tr><td>Intent Classification (LogisticRegression)</td><td>Validation (20%)</td><td>${(cv.accuracy * 100).toFixed(1)}%</td><td>${(cv.precision_macro * 100).toFixed(1)}%</td><td>${(cv.recall_macro * 100).toFixed(1)}%</td><td>${(cv.f1_macro * 100).toFixed(1)}%</td><td>${cv.roc_auc_ovr_macro.toFixed(4)}</td></tr>
+          <tr><td>Intent Classification (LogisticRegression)</td><td>Test (10%)</td><td>${(ct.accuracy * 100).toFixed(1)}%</td><td>${(ct.precision_macro * 100).toFixed(1)}%</td><td>${(ct.recall_macro * 100).toFixed(1)}%</td><td>${(ct.f1_macro * 100).toFixed(1)}%</td><td>${ct.roc_auc_ovr_macro.toFixed(4)}</td></tr>
+          <tr><td>Engagement Regression (Ridge)</td><td>Validation (20%)</td><td>MAE ${rv.mae}</td><td>RMSE ${rv.rmse}</td><td>R² ${rv.r2}</td><td>—</td><td>—</td></tr>
+          <tr><td>Engagement Regression (Ridge)</td><td>Test (10%)</td><td>MAE ${rt.mae}</td><td>RMSE ${rt.rmse}</td><td>R² ${rt.r2}</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>`;
+  } catch {
+    $("#mlMetricsWrap").innerHTML = `<p class="muted">ML evaluation metrics unavailable.</p>`;
+  }
 }
 
 async function loadProfile() {
@@ -520,6 +581,10 @@ async function sendChat(prompt) {
       state.chatHistory = res.messages.map((m) => ({ role: m.role, content: m.content }));
     } else {
       state.chatHistory.push({ role: "assistant", content: res.reply });
+    }
+    if (res.agent_trace && res.agent_trace.length) {
+      renderAgentTrace($("#chatAgentTrace"), res.agent_trace, res.review);
+      $("#chatAgentTraceWrap").classList.remove("hidden");
     }
   } catch (err) {
     state.chatHistory.push({ role: "assistant", content: `Error: ${err.message}` });
@@ -643,13 +708,17 @@ function bindEvents() {
           model: state.aiModel || null,
         }),
       });
-      showStudioDraft({
-        id: res.draft?.id,
-        title: res.draft?.title || $("#stTopic").value.trim().slice(0, 75),
-        platform: res.draft?.platform || $("#stPlatform").value,
-        content_type: res.draft?.content_type || $("#stType").value,
-        body: res.output,
-      });
+      showStudioDraft(
+        {
+          id: res.draft?.id,
+          title: res.draft?.title || $("#stTopic").value.trim().slice(0, 75),
+          platform: res.draft?.platform || $("#stPlatform").value,
+          content_type: res.draft?.content_type || $("#stType").value,
+          body: res.output,
+        },
+        res.agent_trace,
+        res.review
+      );
       showToast(`Generated & auto-saved to Library (#${res.draft?.id})`);
     } catch (err) {
       showToast(err.message);
@@ -715,6 +784,7 @@ function bindEvents() {
   $("#chatClearBtn").onclick = async () => {
     await api("/api/chat", { method: "DELETE" }).catch(() => {});
     state.chatHistory = [];
+    $("#chatAgentTraceWrap").classList.add("hidden");
     renderChatMessages();
     showToast("Chat cleared");
   };

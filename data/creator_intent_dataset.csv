@@ -1,0 +1,251 @@
+id,prompt_text,platform,duration_sec,historical_ctr,posting_hour,has_cta,intent,engagement_rate
+1,"Hey team, Write a 25s Instagram Reel script about AI tools for solo editors with a punchy hook!",Instagram,25,2.56,13,1,script_generation,7.4
+2,Quick favor — Can you draft a quick 40 second TikTok video script on freelance video pricing?,TikTok,40,6.73,17,1,script_generation,11.69
+3,Need some creator help: Need a YouTube Shorts script explaining smartphone lighting setups in simple conversational tone.,YouTube,40,6.18,9,1,script_generation,9.74
+4,"Before I film tonight, Create a beat-by-beat short video script with B-roll cues for building a creator portfolio.",Instagram,25,5.99,20,1,script_generation,10.51
+5,"For my next upload, Give me 3 strong opening hooks and spoken lines for a Reel about consistency without burnout.",Instagram,50,3.81,18,1,script_generation,8.77
+6,Please write a high-retention vertical video script covering storytelling hooks for tech!,TikTok,30,6.87,14,1,script_generation,11.69
+7,"Hey team, Draft a 45s spoken-word reel script in Telugu-English on camera confidence for beginners.",Instagram,45,3.4,21,1,script_generation,7.92
+8,Quick favor — Turn this rough note into a punchy 30-second short script: repurposing long videos into shorts.,YouTube,25,4.7,14,1,script_generation,8.57
+9,"Need some creator help: Make a snappy hook, middle beat, and CTA script for monetizing small creator audiences.",TikTok,30,7.57,20,1,script_generation,11.93
+10,"Before I film tonight, Write camera directions and voiceover lines for a reel on Telugu-English tech explainers.",Instagram,60,2.9,13,0,script_generation,6.78
+11,Write a 35s Instagram Reel script about batch filming on weekends with a punchy hook!,Instagram,35,6.1,20,1,script_generation,11.01
+12,"Hey team, Can you draft a quick 50 second TikTok video script on morning productivity sprints?",TikTok,50,8.71,12,1,script_generation,12.54
+13,Quick favor — Turn this caption idea into a fast vertical hook on AI tools for solo editors.,YouTube,40,4.83,16,1,script_generation,8.31
+14,Need some creator help: Create a beat-by-beat short video script with B-roll cues for freelance video pricing.,Instagram,35,4.67,19,1,script_generation,9.26
+15,"Before I film tonight, Give me 3 strong opening hooks and spoken lines for a Reel about smartphone lighting setups.",Instagram,40,6.89,19,1,script_generation,10.82
+16,"For my next upload, Please write a high-retention vertical video script covering building a creator portfolio!",TikTok,30,5.82,12,1,script_generation,9.86
+17,Draft a 40s spoken-word reel script in Telugu-English on consistency without burnout.,Instagram,40,5.36,13,1,script_generation,9.91
+18,"Hey team, Turn this rough note into a punchy 30-second short script: storytelling hooks for tech.",YouTube,30,6.78,21,1,script_generation,9.9
+19,"Quick favor — Make a snappy hook, middle beat, and CTA script for camera confidence for beginners.",TikTok,20,3.87,9,1,script_generation,8.96
+20,Need some creator help: Write camera directions and voiceover lines for a reel on repurposing long videos into shorts.,Instagram,40,3.75,18,0,script_generation,7.62
+21,"For my next upload, Write a 35s Instagram Reel script about editing workflows in DaVinci Resolve with a punchy hook!",Instagram,35,3.76,16,1,script_generation,7.64
+22,Can you draft a quick 60 second TikTok video script on audience retention in the first 3 seconds?,TikTok,60,3.31,11,1,script_generation,8.91
+23,"Hey team, Need a YouTube Shorts script explaining batch filming on weekends in simple conversational tone.",YouTube,45,7.17,17,1,script_generation,10.78
+24,Quick favor — Create a beat-by-beat short video script with B-roll cues for morning productivity sprints.,Instagram,45,4.72,11,1,script_generation,9.41
+25,Need some creator help: Give me 3 strong opening hooks and spoken lines for a Reel about AI tools for solo editors.,Instagram,50,2.98,9,1,script_generation,7.83
+26,"Before I film tonight, Write a short engaging blurb and breakdown clip on freelance video pricing.",TikTok,30,7.47,15,1,script_generation,11.27
+27,"For my next upload, Draft a 35s spoken-word reel script in Telugu-English on smartphone lighting setups.",Instagram,35,4.86,18,1,script_generation,10.08
+28,Turn this rough note into a punchy 30-second short script: building a creator portfolio.,YouTube,25,6.75,10,1,script_generation,9.9
+29,"Hey team, Make a snappy hook, middle beat, and CTA script for consistency without burnout.",TikTok,30,7.32,14,1,script_generation,11.61
+30,Quick favor — Write camera directions and voiceover lines for a reel on storytelling hooks for tech.,Instagram,60,2.42,20,0,script_generation,7.23
+31,"Before I film tonight, Write a 35s Instagram Reel script about Telugu-English tech explainers with a punchy hook!",Instagram,35,8.62,21,1,script_generation,12.09
+32,"For my next upload, Can you draft a quick 50 second TikTok video script on behind-the-scenes desk setups?",TikTok,50,7.79,17,1,script_generation,12.96
+33,Need a YouTube Shorts script explaining editing workflows in DaVinci Resolve in simple conversational tone.,YouTube,45,3.38,21,1,script_generation,7.94
+34,"Hey team, Create a beat-by-beat short video script with B-roll cues for audience retention in the first 3 seconds.",Instagram,25,6.23,16,1,script_generation,10.77
+35,Quick favor — Give me 3 strong opening hooks and spoken lines for a Reel about batch filming on weekends.,Instagram,30,3.12,14,1,script_generation,8.27
+36,Need some creator help: Please write a high-retention vertical video script covering morning productivity sprints!,TikTok,35,3.93,12,1,script_generation,8.42
+37,"Before I film tonight, Draft a 35s spoken-word reel script in Telugu-English on AI tools for solo editors.",Instagram,35,2.95,16,1,script_generation,8.06
+38,"For my next upload, Draft a quick Friday video note and caption checklist for freelance video pricing.",YouTube,30,3.22,16,1,script_generation,6.48
+39,"Make a snappy hook, middle beat, and CTA script for smartphone lighting setups.",TikTok,25,4.1,18,1,script_generation,9.39
+40,"Hey team, Write camera directions and voiceover lines for a reel on building a creator portfolio.",Instagram,45,6.96,15,0,script_generation,9.77
+41,Need some creator help: Write a 35s Instagram Reel script about repurposing long videos into shorts with a punchy hook!,Instagram,35,5.2,17,1,script_generation,9.64
+42,"Before I film tonight, Can you draft a quick 40 second TikTok video script on monetizing small creator audiences?",TikTok,40,4.56,18,1,script_generation,10.01
+43,"For my next upload, Need a YouTube Shorts script explaining Telugu-English tech explainers in simple conversational tone.",YouTube,45,6.17,9,1,script_generation,9.94
+44,Create a beat-by-beat short video script with B-roll cues for behind-the-scenes desk setups.,Instagram,30,2.83,9,1,script_generation,7.8
+45,"Hey team, Give me 3 strong opening hooks and spoken lines for a Reel about editing workflows in DaVinci Resolve.",Instagram,40,2.85,12,1,script_generation,7.53
+46,Quick favor — Please write a high-retention vertical video script covering audience retention in the first 3 seconds!,TikTok,30,7.03,18,1,script_generation,12.11
+47,Need some creator help: Draft a 55s spoken-word reel script in Telugu-English on batch filming on weekends.,Instagram,55,3.96,16,1,script_generation,8.48
+48,"Before I film tonight, Turn this rough note into a punchy 30-second short script: morning productivity sprints.",YouTube,25,6.62,14,1,script_generation,9.6
+49,"For my next upload, Make a snappy hook, middle beat, and CTA script for AI tools for solo editors.",TikTok,40,5.03,20,1,script_generation,10.75
+50,Look at my recent views and help me plan freelance video pricing content.,Instagram,40,2.79,20,0,script_generation,7.43
+51,Need some creator help: Build a full 10-minute YouTube video outline about storytelling hooks for tech with thumbnail ideas.,YouTube,600,4.57,10,1,longform_outline,6.59
+52,"Before I film tonight, I need a story-led long-form YouTube script structure for camera confidence for beginners.",YouTube,720,5.27,15,1,longform_outline,7.14
+53,"For my next upload, Help me plan chapters, intro hook, and retention loops for an 8-min video on repurposing long videos into shorts.",YouTube,480,3.57,16,1,longform_outline,6.05
+54,"Suggest 3 YouTube video titles, thumbnail concepts, and a talking-points outline for monetizing small creator audiences.",YouTube,600,5.24,17,0,longform_outline,7.57
+55,"Hey team, Draft a deep-dive documentary-style YouTube breakdown covering Telugu-English tech explainers.",YouTube,900,3.03,19,1,longform_outline,6.3
+56,Quick favor — Write an engaging 12-minute creator essay outline exploring behind-the-scenes desk setups.,YouTube,720,8.6,21,1,longform_outline,9.31
+57,Need some creator help: How should I structure a long-form YouTube tutorial on editing workflows in DaVinci Resolve?,YouTube,540,7.83,11,1,longform_outline,8.69
+58,"Before I film tonight, Outline act 1, act 2, and payoff for a deep YouTube vlog on audience retention in the first 3 seconds.",YouTube,660,7.93,9,0,longform_outline,8.24
+59,"For my next upload, Give me a detailed YouTube pillar episode plan and B-roll arc for batch filming on weekends.",YouTube,600,3.45,9,1,longform_outline,6.06
+60,Expand this topic into a full YouTube narrative script with timestamps: morning productivity sprints.,YouTube,780,7.42,16,1,longform_outline,8.35
+61,Quick favor — Build a full 10-minute YouTube video outline about building a creator portfolio with thumbnail ideas.,YouTube,600,4.23,20,1,longform_outline,8.05
+62,Need some creator help: I need a story-led long-form YouTube script structure for consistency without burnout.,YouTube,720,5.96,20,1,longform_outline,7.71
+63,"Before I film tonight, Turn this caption idea into a fast vertical hook on storytelling hooks for tech.",YouTube,480,5.51,12,1,longform_outline,7.18
+64,"For my next upload, Suggest 3 YouTube video titles, thumbnail concepts, and a talking-points outline for camera confidence for beginners.",YouTube,600,6.11,17,0,longform_outline,8.28
+65,Draft a deep-dive documentary-style YouTube breakdown covering repurposing long videos into shorts.,YouTube,900,2.79,14,1,longform_outline,5.29
+66,"Hey team, Write an engaging 12-minute creator essay outline exploring monetizing small creator audiences.",YouTube,720,5.62,17,1,longform_outline,7.93
+67,Quick favor — How should I structure a long-form YouTube tutorial on Telugu-English tech explainers?,YouTube,540,3.41,17,1,longform_outline,6.64
+68,"Need some creator help: Outline act 1, act 2, and payoff for a deep YouTube vlog on behind-the-scenes desk setups.",YouTube,660,6.21,19,0,longform_outline,7.49
+69,"Before I film tonight, Give me a detailed YouTube pillar episode plan and B-roll arc for editing workflows in DaVinci Resolve.",YouTube,600,7.92,15,1,longform_outline,9.54
+70,"For my next upload, Expand this topic into a full YouTube narrative script with timestamps: audience retention in the first 3 seconds.",YouTube,780,3.98,18,1,longform_outline,7.0
+71,"Hey team, Build a full 10-minute YouTube video outline about freelance video pricing with thumbnail ideas.",YouTube,600,2.65,10,1,longform_outline,4.8
+72,Quick favor — I need a story-led long-form YouTube script structure for smartphone lighting setups.,YouTube,720,5.75,13,1,longform_outline,7.49
+73,"Need some creator help: Help me plan chapters, intro hook, and retention loops for an 8-min video on building a creator portfolio.",YouTube,480,3.71,20,1,longform_outline,6.64
+74,"Before I film tonight, Suggest 3 YouTube video titles, thumbnail concepts, and a talking-points outline for consistency without burnout.",YouTube,600,3.24,19,0,longform_outline,5.59
+75,"For my next upload, Draft a deep-dive documentary-style YouTube breakdown covering storytelling hooks for tech.",YouTube,900,4.32,14,1,longform_outline,6.7
+76,Write a short engaging blurb and breakdown clip on camera confidence for beginners.,YouTube,720,2.46,18,1,longform_outline,5.14
+77,"Hey team, How should I structure a long-form YouTube tutorial on repurposing long videos into shorts?",YouTube,540,8.79,10,1,longform_outline,9.94
+78,"Quick favor — Outline act 1, act 2, and payoff for a deep YouTube vlog on monetizing small creator audiences.",YouTube,660,4.1,14,0,longform_outline,5.37
+79,Need some creator help: Give me a detailed YouTube pillar episode plan and B-roll arc for Telugu-English tech explainers.,YouTube,600,8.04,12,1,longform_outline,8.95
+80,"Before I film tonight, Expand this topic into a full YouTube narrative script with timestamps: behind-the-scenes desk setups.",YouTube,780,7.74,20,1,longform_outline,9.35
+81,Build a full 10-minute YouTube video outline about morning productivity sprints with thumbnail ideas.,YouTube,600,4.34,21,1,longform_outline,6.4
+82,"Hey team, I need a story-led long-form YouTube script structure for AI tools for solo editors.",YouTube,720,7.63,13,1,longform_outline,8.58
+83,"Quick favor — Help me plan chapters, intro hook, and retention loops for an 8-min video on freelance video pricing.",YouTube,480,8.36,10,1,longform_outline,9.67
+84,"Need some creator help: Suggest 3 YouTube video titles, thumbnail concepts, and a talking-points outline for smartphone lighting setups.",YouTube,600,3.14,10,0,longform_outline,4.59
+85,"Before I film tonight, Draft a deep-dive documentary-style YouTube breakdown covering building a creator portfolio.",YouTube,900,7.15,11,1,longform_outline,7.93
+86,"For my next upload, Write an engaging 12-minute creator essay outline exploring consistency without burnout.",YouTube,720,6.99,12,1,longform_outline,8.63
+87,How should I structure a long-form YouTube tutorial on storytelling hooks for tech?,YouTube,540,6.8,13,1,longform_outline,8.02
+88,"Hey team, Draft a quick Friday video note and caption checklist for camera confidence for beginners.",YouTube,660,8.21,9,0,longform_outline,8.21
+89,Quick favor — Give me a detailed YouTube pillar episode plan and B-roll arc for repurposing long videos into shorts.,YouTube,600,2.99,15,1,longform_outline,5.5
+90,Need some creator help: Expand this topic into a full YouTube narrative script with timestamps: monetizing small creator audiences.,YouTube,780,4.53,11,1,longform_outline,6.2
+91,"For my next upload, Build a full 10-minute YouTube video outline about audience retention in the first 3 seconds with thumbnail ideas.",YouTube,600,6.48,13,1,longform_outline,8.16
+92,I need a story-led long-form YouTube script structure for batch filming on weekends.,YouTube,720,6.92,17,1,longform_outline,9.02
+93,"Hey team, Help me plan chapters, intro hook, and retention loops for an 8-min video on morning productivity sprints.",YouTube,480,2.46,10,1,longform_outline,5.76
+94,"Quick favor — Suggest 3 YouTube video titles, thumbnail concepts, and a talking-points outline for AI tools for solo editors.",YouTube,600,3.35,9,0,longform_outline,4.63
+95,Need some creator help: Draft a deep-dive documentary-style YouTube breakdown covering freelance video pricing.,YouTube,900,7.74,18,1,longform_outline,8.67
+96,"Before I film tonight, Write an engaging 12-minute creator essay outline exploring smartphone lighting setups.",YouTube,720,2.67,14,1,longform_outline,4.92
+97,"For my next upload, How should I structure a long-form YouTube tutorial on building a creator portfolio?",YouTube,540,8.15,21,1,longform_outline,9.36
+98,"Outline act 1, act 2, and payoff for a deep YouTube vlog on consistency without burnout.",YouTube,660,4.69,19,0,longform_outline,6.27
+99,"Hey team, Give me a detailed YouTube pillar episode plan and B-roll arc for storytelling hooks for tech.",YouTube,600,4.0,10,1,longform_outline,5.91
+100,Quick favor — Look at my recent views and help me plan camera confidence for beginners content.,YouTube,780,8.0,18,1,longform_outline,9.75
+101,"For my next upload, Write an Instagram caption with searchable keywords and 5 hashtags for behind-the-scenes desk setups.",Instagram,0,7.2,12,1,caption_seo,10.67
+102,Need an SEO-friendly description and tag list for my post about editing workflows in DaVinci Resolve.,YouTube,0,7.59,15,1,caption_seo,9.1
+103,"Hey team, Draft 3 scroll-stopping captions and CTA questions about audience retention in the first 3 seconds.",Instagram,0,2.56,20,1,caption_seo,7.84
+104,"Quick favor — Give me a clean, human-sounding TikTok caption + niche hashtags for batch filming on weekends.",TikTok,0,5.03,19,1,caption_seo,9.29
+105,Need some creator help: Optimize this carousel caption for Instagram search discovery on morning productivity sprints.,Instagram,0,7.93,21,0,caption_seo,9.66
+106,"Before I film tonight, Write a short punchy caption with save-worthy takeaway lines for AI tools for solo editors.",Instagram,0,6.89,15,1,caption_seo,10.02
+107,"For my next upload, Create keyword-rich YouTube title tags and video description text on freelance video pricing.",YouTube,0,7.98,16,1,caption_seo,10.21
+108,Please write two caption variations (short vs storytelling) for smartphone lighting setups.,Instagram,0,5.35,13,1,caption_seo,9.34
+109,"Hey team, Suggest 5 low-competition hashtags and search phrases around building a creator portfolio.",TikTok,0,7.65,12,0,caption_seo,10.05
+110,Quick favor — Turn my script takeaway into an engaging community post caption about consistency without burnout.,YouTube,0,4.95,13,1,caption_seo,8.42
+111,"Before I film tonight, Write an Instagram caption with searchable keywords and 5 hashtags for monetizing small creator audiences.",Instagram,0,7.93,21,1,caption_seo,10.47
+112,"For my next upload, Need an SEO-friendly description and tag list for my post about Telugu-English tech explainers.",YouTube,0,4.96,17,1,caption_seo,9.01
+113,Turn this caption idea into a fast vertical hook on behind-the-scenes desk setups.,Instagram,0,4.52,9,1,caption_seo,8.8
+114,"Hey team, Give me a clean, human-sounding TikTok caption + niche hashtags for editing workflows in DaVinci Resolve.",TikTok,0,3.54,13,1,caption_seo,8.51
+115,Quick favor — Optimize this carousel caption for Instagram search discovery on audience retention in the first 3 seconds.,Instagram,0,2.64,18,0,caption_seo,5.93
+116,Need some creator help: Write a short punchy caption with save-worthy takeaway lines for batch filming on weekends.,Instagram,0,4.41,18,1,caption_seo,8.85
+117,"Before I film tonight, Create keyword-rich YouTube title tags and video description text on morning productivity sprints.",YouTube,0,8.7,10,1,caption_seo,10.27
+118,"For my next upload, Please write two caption variations (short vs storytelling) for AI tools for solo editors.",Instagram,0,4.03,20,1,caption_seo,8.65
+119,Suggest 5 low-competition hashtags and search phrases around freelance video pricing.,TikTok,0,5.19,17,0,caption_seo,9.18
+120,"Hey team, Turn my script takeaway into an engaging community post caption about smartphone lighting setups.",YouTube,0,7.0,20,1,caption_seo,9.79
+121,Need some creator help: Write an Instagram caption with searchable keywords and 5 hashtags for camera confidence for beginners.,Instagram,0,7.12,12,1,caption_seo,9.89
+122,"Before I film tonight, Need an SEO-friendly description and tag list for my post about repurposing long videos into shorts.",YouTube,0,6.65,14,1,caption_seo,9.24
+123,"For my next upload, Draft 3 scroll-stopping captions and CTA questions about monetizing small creator audiences.",Instagram,0,6.39,19,1,caption_seo,10.37
+124,"Give me a clean, human-sounding TikTok caption + niche hashtags for Telugu-English tech explainers.",TikTok,0,4.32,13,1,caption_seo,8.0
+125,"Hey team, Optimize this carousel caption for Instagram search discovery on behind-the-scenes desk setups.",Instagram,0,6.67,14,0,caption_seo,8.51
+126,Quick favor — Write a short engaging blurb and breakdown clip on editing workflows in DaVinci Resolve.,Instagram,0,3.21,15,1,caption_seo,7.33
+127,Need some creator help: Create keyword-rich YouTube title tags and video description text on audience retention in the first 3 seconds.,YouTube,0,6.66,15,1,caption_seo,8.81
+128,"Before I film tonight, Please write two caption variations (short vs storytelling) for batch filming on weekends.",Instagram,0,6.34,13,1,caption_seo,8.74
+129,"For my next upload, Suggest 5 low-competition hashtags and search phrases around morning productivity sprints.",TikTok,0,5.0,9,0,caption_seo,7.97
+130,Turn my script takeaway into an engaging community post caption about AI tools for solo editors.,YouTube,0,7.43,18,1,caption_seo,10.53
+131,Quick favor — Write an Instagram caption with searchable keywords and 5 hashtags for consistency without burnout.,Instagram,0,6.59,16,1,caption_seo,9.1
+132,Need some creator help: Need an SEO-friendly description and tag list for my post about storytelling hooks for tech.,YouTube,0,5.67,21,1,caption_seo,8.62
+133,"Before I film tonight, Draft 3 scroll-stopping captions and CTA questions about camera confidence for beginners.",Instagram,0,8.17,21,1,caption_seo,10.69
+134,"For my next upload, Give me a clean, human-sounding TikTok caption + niche hashtags for repurposing long videos into shorts.",TikTok,0,4.22,19,1,caption_seo,8.48
+135,Optimize this carousel caption for Instagram search discovery on monetizing small creator audiences.,Instagram,0,6.45,14,0,caption_seo,9.31
+136,"Hey team, Write a short punchy caption with save-worthy takeaway lines for Telugu-English tech explainers.",Instagram,0,3.9,13,1,caption_seo,8.14
+137,Quick favor — Create keyword-rich YouTube title tags and video description text on behind-the-scenes desk setups.,YouTube,0,3.84,12,1,caption_seo,7.18
+138,Need some creator help: Draft a quick Friday video note and caption checklist for editing workflows in DaVinci Resolve.,Instagram,0,8.7,18,1,caption_seo,11.8
+139,"Before I film tonight, Suggest 5 low-competition hashtags and search phrases around audience retention in the first 3 seconds.",TikTok,0,7.84,10,0,caption_seo,9.39
+140,"For my next upload, Turn my script takeaway into an engaging community post caption about batch filming on weekends.",YouTube,0,6.08,20,1,caption_seo,9.53
+141,"Hey team, Write an Instagram caption with searchable keywords and 5 hashtags for smartphone lighting setups.",Instagram,0,6.86,16,1,caption_seo,9.63
+142,Quick favor — Need an SEO-friendly description and tag list for my post about building a creator portfolio.,YouTube,0,6.8,21,1,caption_seo,9.36
+143,Need some creator help: Draft 3 scroll-stopping captions and CTA questions about consistency without burnout.,Instagram,0,7.91,10,1,caption_seo,10.59
+144,"Before I film tonight, Give me a clean, human-sounding TikTok caption + niche hashtags for storytelling hooks for tech.",TikTok,0,7.55,20,1,caption_seo,11.14
+145,"For my next upload, Optimize this carousel caption for Instagram search discovery on camera confidence for beginners.",Instagram,0,5.71,9,0,caption_seo,7.33
+146,Write a short punchy caption with save-worthy takeaway lines for repurposing long videos into shorts.,Instagram,0,3.18,11,1,caption_seo,6.86
+147,"Hey team, Create keyword-rich YouTube title tags and video description text on monetizing small creator audiences.",YouTube,0,7.53,19,1,caption_seo,9.93
+148,Quick favor — Please write two caption variations (short vs storytelling) for Telugu-English tech explainers.,Instagram,0,4.43,21,1,caption_seo,7.95
+149,Need some creator help: Suggest 5 low-competition hashtags and search phrases around behind-the-scenes desk setups.,TikTok,0,8.11,18,0,caption_seo,11.18
+150,"Before I film tonight, Look at my recent views and help me plan editing workflows in DaVinci Resolve content.",YouTube,0,5.13,17,1,caption_seo,7.97
+151,"Hey team, Plan a realistic 5-day posting calendar for my channel covering AI tools for solo editors.",Instagram,0,5.25,11,1,weekly_planning,8.41
+152,Quick favor — Schedule 4 content slots next week mixing Reels and a YouTube upload on freelance video pricing.,Other,0,4.06,12,1,weekly_planning,6.48
+153,Need some creator help: Build my weekly content cadence for Instagram and YouTube around smartphone lighting setups.,Instagram,0,7.78,13,1,weekly_planning,10.29
+154,"Before I film tonight, Add this Tuesday Reel and Friday Short to my upcoming publishing plan on building a creator portfolio.",YouTube,0,6.41,13,0,weekly_planning,7.44
+155,"For my next upload, Create a balanced 7-day content roadmap across my brand pillars featuring consistency without burnout.",Other,0,5.22,20,1,weekly_planning,8.25
+156,What should I post Monday through Friday this week to grow storytelling hooks for tech?,TikTok,0,4.45,17,1,weekly_planning,9.23
+157,"Hey team, Organize my upcoming publishing queue with dates and formats for camera confidence for beginners.",Instagram,0,2.92,11,0,weekly_planning,5.92
+158,Quick favor — Check my content calendar and suggest 3 fresh weekly batching slots for repurposing long videos into shorts.,YouTube,0,6.92,10,1,weekly_planning,9.67
+159,Need some creator help: Map out next week's 4-post schedule balancing education and storytelling on monetizing small creator audiences.,Instagram,0,5.06,14,1,weekly_planning,7.94
+160,"Before I film tonight, Build a realistic solo-creator filming and publishing schedule around Telugu-English tech explainers.",Other,0,3.72,15,1,weekly_planning,6.53
+161,Plan a realistic 5-day posting calendar for my channel covering batch filming on weekends.,Instagram,0,4.89,21,1,weekly_planning,7.7
+162,"Hey team, Schedule 4 content slots next week mixing Reels and a YouTube upload on morning productivity sprints.",Other,0,7.88,21,1,weekly_planning,9.35
+163,Quick favor — Turn this caption idea into a fast vertical hook on AI tools for solo editors.,Instagram,0,6.08,16,1,weekly_planning,9.35
+164,Need some creator help: Add this Tuesday Reel and Friday Short to my upcoming publishing plan on freelance video pricing.,YouTube,0,7.22,15,0,weekly_planning,8.46
+165,"Before I film tonight, Create a balanced 7-day content roadmap across my brand pillars featuring smartphone lighting setups.",Other,0,5.84,20,1,weekly_planning,8.3
+166,"For my next upload, What should I post Monday through Friday this week to grow building a creator portfolio?",TikTok,0,3.81,12,1,weekly_planning,7.76
+167,Organize my upcoming publishing queue with dates and formats for consistency without burnout.,Instagram,0,4.15,16,0,weekly_planning,7.05
+168,"Hey team, Check my content calendar and suggest 3 fresh weekly batching slots for storytelling hooks for tech.",YouTube,0,6.75,15,1,weekly_planning,9.07
+169,Quick favor — Map out next week's 4-post schedule balancing education and storytelling on camera confidence for beginners.,Instagram,0,7.03,16,1,weekly_planning,10.57
+170,Need some creator help: Build a realistic solo-creator filming and publishing schedule around repurposing long videos into shorts.,Other,0,5.82,15,1,weekly_planning,7.66
+171,"For my next upload, Plan a realistic 5-day posting calendar for my channel covering editing workflows in DaVinci Resolve.",Instagram,0,6.19,19,1,weekly_planning,10.2
+172,Schedule 4 content slots next week mixing Reels and a YouTube upload on audience retention in the first 3 seconds.,Other,0,3.27,16,1,weekly_planning,6.39
+173,"Hey team, Build my weekly content cadence for Instagram and YouTube around batch filming on weekends.",Instagram,0,3.56,13,1,weekly_planning,7.04
+174,Quick favor — Add this Tuesday Reel and Friday Short to my upcoming publishing plan on morning productivity sprints.,YouTube,0,4.49,21,0,weekly_planning,6.65
+175,Need some creator help: Create a balanced 7-day content roadmap across my brand pillars featuring AI tools for solo editors.,Other,0,8.03,13,1,weekly_planning,9.74
+176,"Before I film tonight, Write a short engaging blurb and breakdown clip on freelance video pricing.",TikTok,0,4.01,10,1,weekly_planning,7.38
+177,"For my next upload, Organize my upcoming publishing queue with dates and formats for smartphone lighting setups.",Instagram,0,5.41,20,0,weekly_planning,6.78
+178,Check my content calendar and suggest 3 fresh weekly batching slots for building a creator portfolio.,YouTube,0,4.64,19,1,weekly_planning,7.72
+179,"Hey team, Map out next week's 4-post schedule balancing education and storytelling on consistency without burnout.",Instagram,0,2.84,19,1,weekly_planning,7.38
+180,Quick favor — Build a realistic solo-creator filming and publishing schedule around storytelling hooks for tech.,Other,0,3.98,9,1,weekly_planning,6.84
+181,"Before I film tonight, Plan a realistic 5-day posting calendar for my channel covering Telugu-English tech explainers.",Instagram,0,6.38,12,1,weekly_planning,9.61
+182,"For my next upload, Schedule 4 content slots next week mixing Reels and a YouTube upload on behind-the-scenes desk setups.",Other,0,6.01,12,1,weekly_planning,8.65
+183,Build my weekly content cadence for Instagram and YouTube around editing workflows in DaVinci Resolve.,Instagram,0,5.38,13,1,weekly_planning,8.55
+184,"Hey team, Add this Tuesday Reel and Friday Short to my upcoming publishing plan on audience retention in the first 3 seconds.",YouTube,0,6.29,20,0,weekly_planning,8.17
+185,Quick favor — Create a balanced 7-day content roadmap across my brand pillars featuring batch filming on weekends.,Other,0,7.0,21,1,weekly_planning,9.37
+186,Need some creator help: What should I post Monday through Friday this week to grow morning productivity sprints?,TikTok,0,3.09,9,1,weekly_planning,6.55
+187,"Before I film tonight, Organize my upcoming publishing queue with dates and formats for AI tools for solo editors.",Instagram,0,8.34,18,0,weekly_planning,9.97
+188,"For my next upload, Draft a quick Friday video note and caption checklist for freelance video pricing.",YouTube,0,4.94,20,1,weekly_planning,7.52
+189,Map out next week's 4-post schedule balancing education and storytelling on smartphone lighting setups.,Instagram,0,3.67,18,1,weekly_planning,7.71
+190,"Hey team, Build a realistic solo-creator filming and publishing schedule around building a creator portfolio.",Other,0,3.05,21,1,weekly_planning,5.69
+191,Need some creator help: Plan a realistic 5-day posting calendar for my channel covering repurposing long videos into shorts.,Instagram,0,4.33,19,1,weekly_planning,8.22
+192,"Before I film tonight, Schedule 4 content slots next week mixing Reels and a YouTube upload on monetizing small creator audiences.",Other,0,8.7,21,1,weekly_planning,10.11
+193,"For my next upload, Build my weekly content cadence for Instagram and YouTube around Telugu-English tech explainers.",Instagram,0,2.66,17,1,weekly_planning,6.86
+194,Add this Tuesday Reel and Friday Short to my upcoming publishing plan on behind-the-scenes desk setups.,YouTube,0,5.64,14,0,weekly_planning,7.46
+195,"Hey team, Create a balanced 7-day content roadmap across my brand pillars featuring editing workflows in DaVinci Resolve.",Other,0,2.48,15,1,weekly_planning,5.81
+196,Quick favor — What should I post Monday through Friday this week to grow audience retention in the first 3 seconds?,TikTok,0,8.55,19,1,weekly_planning,11.76
+197,Need some creator help: Organize my upcoming publishing queue with dates and formats for batch filming on weekends.,Instagram,0,8.11,16,0,weekly_planning,9.49
+198,"Before I film tonight, Check my content calendar and suggest 3 fresh weekly batching slots for morning productivity sprints.",YouTube,0,7.1,19,1,weekly_planning,9.5
+199,"For my next upload, Map out next week's 4-post schedule balancing education and storytelling on AI tools for solo editors.",Instagram,0,4.13,21,1,weekly_planning,8.15
+200,Look at my recent views and help me plan freelance video pricing content.,Other,0,5.38,20,1,weekly_planning,8.13
+201,Need some creator help: Analyze my saved performance metrics and tell me why storytelling hooks for tech posts got more saves.,Instagram,0,6.19,14,0,analytics_strategy,8.5
+202,"Before I film tonight, Review my recent views, likes, and engagement rate for camera confidence for beginners content.",YouTube,0,2.95,16,0,analytics_strategy,4.74
+203,"For my next upload, Based on my top-performing posts, what should I double down on next for repurposing long videos into shorts?",Instagram,0,3.96,16,1,analytics_strategy,6.93
+204,Compare my engagement percentage across Reels and Shorts on monetizing small creator audiences.,YouTube,0,4.55,16,0,analytics_strategy,6.21
+205,"Hey team, Remember that my audience prefers practical walkthroughs over hype for Telugu-English tech explainers.",Other,0,7.85,11,0,analytics_strategy,8.28
+206,Quick favor — Audit my saved drafts and performance summary to improve follower conversion on behind-the-scenes desk setups.,Instagram,0,4.05,13,1,analytics_strategy,7.49
+207,Need some creator help: Which content pillar drove the most shares and saves in my analytics for editing workflows in DaVinci Resolve?,TikTok,0,8.03,20,0,analytics_strategy,10.86
+208,"Before I film tonight, Summarize my creator performance stats and spot weak hooks around audience retention in the first 3 seconds.",YouTube,0,5.71,12,0,analytics_strategy,6.96
+209,"For my next upload, Save a brand memory note about avoiding generic motivation on batch filming on weekends.",Other,0,2.95,20,0,analytics_strategy,5.3
+210,Diagnose why comments are low despite high views on my morning productivity sprints series.,Instagram,0,3.94,16,1,analytics_strategy,7.63
+211,Quick favor — Analyze my saved performance metrics and tell me why building a creator portfolio posts got more saves.,Instagram,0,6.53,16,0,analytics_strategy,8.29
+212,"Need some creator help: Review my recent views, likes, and engagement rate for consistency without burnout content.",YouTube,0,4.28,15,0,analytics_strategy,6.25
+213,"Before I film tonight, Turn this caption idea into a fast vertical hook on storytelling hooks for tech.",Instagram,0,6.83,13,1,analytics_strategy,9.29
+214,"For my next upload, Compare my engagement percentage across Reels and Shorts on camera confidence for beginners.",YouTube,0,5.94,14,0,analytics_strategy,7.14
+215,Remember that my audience prefers practical walkthroughs over hype for repurposing long videos into shorts.,Other,0,5.12,20,0,analytics_strategy,6.93
+216,"Hey team, Audit my saved drafts and performance summary to improve follower conversion on monetizing small creator audiences.",Instagram,0,5.3,13,1,analytics_strategy,8.26
+217,Quick favor — Which content pillar drove the most shares and saves in my analytics for Telugu-English tech explainers?,TikTok,0,4.01,10,0,analytics_strategy,6.98
+218,Need some creator help: Summarize my creator performance stats and spot weak hooks around behind-the-scenes desk setups.,YouTube,0,7.15,21,0,analytics_strategy,8.0
+219,"Before I film tonight, Save a brand memory note about avoiding generic motivation on editing workflows in DaVinci Resolve.",Other,0,6.82,12,0,analytics_strategy,7.94
+220,"For my next upload, Diagnose why comments are low despite high views on my audience retention in the first 3 seconds series.",Instagram,0,7.04,21,1,analytics_strategy,10.01
+221,"Hey team, Analyze my saved performance metrics and tell me why freelance video pricing posts got more saves.",Instagram,0,5.76,13,0,analytics_strategy,8.45
+222,"Quick favor — Review my recent views, likes, and engagement rate for smartphone lighting setups content.",YouTube,0,4.3,14,0,analytics_strategy,6.17
+223,"Need some creator help: Based on my top-performing posts, what should I double down on next for building a creator portfolio?",Instagram,0,3.55,9,1,analytics_strategy,7.06
+224,"Before I film tonight, Compare my engagement percentage across Reels and Shorts on consistency without burnout.",YouTube,0,2.69,9,0,analytics_strategy,4.91
+225,"For my next upload, Remember that my audience prefers practical walkthroughs over hype for storytelling hooks for tech.",Other,0,5.94,20,0,analytics_strategy,8.3
+226,Write a short engaging blurb and breakdown clip on camera confidence for beginners.,Instagram,0,7.22,10,1,analytics_strategy,9.58
+227,"Hey team, Which content pillar drove the most shares and saves in my analytics for repurposing long videos into shorts?",TikTok,0,7.99,18,0,analytics_strategy,10.42
+228,Quick favor — Summarize my creator performance stats and spot weak hooks around monetizing small creator audiences.,YouTube,0,4.58,9,0,analytics_strategy,6.84
+229,Need some creator help: Save a brand memory note about avoiding generic motivation on Telugu-English tech explainers.,Other,0,4.02,16,0,analytics_strategy,5.94
+230,"Before I film tonight, Diagnose why comments are low despite high views on my behind-the-scenes desk setups series.",Instagram,0,5.55,18,1,analytics_strategy,9.23
+231,Analyze my saved performance metrics and tell me why morning productivity sprints posts got more saves.,Instagram,0,6.43,9,0,analytics_strategy,8.65
+232,"Hey team, Review my recent views, likes, and engagement rate for AI tools for solo editors content.",YouTube,0,8.47,10,0,analytics_strategy,9.77
+233,"Quick favor — Based on my top-performing posts, what should I double down on next for freelance video pricing?",Instagram,0,8.76,10,1,analytics_strategy,10.52
+234,Need some creator help: Compare my engagement percentage across Reels and Shorts on smartphone lighting setups.,YouTube,0,6.22,18,0,analytics_strategy,8.1
+235,"Before I film tonight, Remember that my audience prefers practical walkthroughs over hype for building a creator portfolio.",Other,0,3.84,17,0,analytics_strategy,5.76
+236,"For my next upload, Audit my saved drafts and performance summary to improve follower conversion on consistency without burnout.",Instagram,0,4.3,18,1,analytics_strategy,8.77
+237,Which content pillar drove the most shares and saves in my analytics for storytelling hooks for tech?,TikTok,0,8.74,13,0,analytics_strategy,10.33
+238,"Hey team, Draft a quick Friday video note and caption checklist for camera confidence for beginners.",YouTube,0,8.54,10,0,analytics_strategy,9.25
+239,Quick favor — Save a brand memory note about avoiding generic motivation on repurposing long videos into shorts.,Other,0,8.46,12,0,analytics_strategy,8.85
+240,Need some creator help: Diagnose why comments are low despite high views on my monetizing small creator audiences series.,Instagram,0,2.92,12,1,analytics_strategy,6.46
+241,"For my next upload, Analyze my saved performance metrics and tell me why audience retention in the first 3 seconds posts got more saves.",Instagram,0,3.51,10,0,analytics_strategy,6.38
+242,"Review my recent views, likes, and engagement rate for batch filming on weekends content.",YouTube,0,6.81,16,0,analytics_strategy,8.35
+243,"Hey team, Based on my top-performing posts, what should I double down on next for morning productivity sprints?",Instagram,0,4.26,12,1,analytics_strategy,7.55
+244,Quick favor — Compare my engagement percentage across Reels and Shorts on AI tools for solo editors.,YouTube,0,7.9,10,0,analytics_strategy,9.12
+245,Need some creator help: Remember that my audience prefers practical walkthroughs over hype for freelance video pricing.,Other,0,6.8,13,0,analytics_strategy,7.96
+246,"Before I film tonight, Audit my saved drafts and performance summary to improve follower conversion on smartphone lighting setups.",Instagram,0,6.63,12,1,analytics_strategy,8.85
+247,"For my next upload, Which content pillar drove the most shares and saves in my analytics for building a creator portfolio?",TikTok,0,5.12,17,0,analytics_strategy,8.47
+248,Summarize my creator performance stats and spot weak hooks around consistency without burnout.,YouTube,0,4.1,11,0,analytics_strategy,6.3
+249,"Hey team, Save a brand memory note about avoiding generic motivation on storytelling hooks for tech.",Other,0,2.86,11,0,analytics_strategy,5.13
+250,Quick favor — Look at my recent views and help me plan camera confidence for beginners content.,Instagram,0,7.68,13,1,analytics_strategy,9.63
