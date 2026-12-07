@@ -643,22 +643,6 @@ function bindEvents() {
           model: state.aiModel || null,
         }),
       });
-      const res = await api("/api/studio/generate", {
-        method: "POST",
-        body: JSON.stringify({
-          task: $("#stTask").value,
-          platform: $("#stPlatform").value,
-          content_type: $("#stType").value,
-          topic: $("#stTopic").value,
-          language: $("#stLanguage").value,
-          duration: $("#stDuration").value,
-          tone: $("#stTone").value,
-          extra: $("#stExtra").value,
-          use_web: $("#stWeb").checked,
-          provider: state.aiProvider,
-          model: state.aiModel || null,
-        }),
-      });
       showStudioDraft({
         id: res.draft?.id,
         title: res.draft?.title || $("#stTopic").value.trim().slice(0, 75),
